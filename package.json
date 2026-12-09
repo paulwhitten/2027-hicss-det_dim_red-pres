@@ -1,0 +1,21 @@
+{
+  "name": "2027-hicss-det-dim-red-pres",
+  "version": "1.0.0",
+  "description": "HICSS-60 presentation: Deterministic-Dimension Reduction for Reliable LLM Agents",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "getReveal": "curl -L https://github.com/hakimel/reveal.js/archive/master.zip --output master.zip; unzip master.zip",
+    "start": "cp index.html reveal.js-master; cp -r images reveal.js-master; cp -r katex reveal.js-master; cd reveal.js-master; PUPPETEER_SKIP_DOWNLOAD=true npm install && npm start -- --port=8002",
+    "monitor": "pm2 start index.js -i 1 -n monitor_hicss_html -- -i index.html -o reveal.js-master",
+    "stopMonitor": "pm2 delete monitor_hicss_html",
+    "serve": "python3 -m http.server 8003",
+    "clean": "rm -rf reveal.js-master"
+  },
+  "author": "Paul Whitten",
+  "license": "ISC",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "pm2": "^7.0.3"
+  }
+}
