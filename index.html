@@ -93,7 +93,7 @@
 
 				<!-- 1. title -->
 				<section>
-					<h3 style="padding:0 6%">
+					<h3 style="padding:0 6%; margin-top:70px">
 						<a href="https://paulwhitten.github.io/2027-hicss-det_dim_red-pres/" style="color: inherit; text-decoration: none;">Deterministic-Dimension Reduction for Reliable LLM Agents</a>
 					</h3>
 					<p class="mid"><i>A Design-Science Study of Spatial Construction and Edge Deployment</i></p>
@@ -111,8 +111,6 @@
 						<a href="https://hicss.hawaii.edu/">60th Hawaii International Conference on System Sciences (HICSS-60)</a><br>
 						Hilton Waikoloa Village, Big Island, Hawaii, January 5-8, 2027
 					</div>
-
-					<br>
 
 					<img src="./images/RA_Logo_Bug-OneLine_rgb.svg" alt="Rockwell Automation Logo" height="90">
 
@@ -192,6 +190,15 @@
 						   smaller or local model do it.</p>
 						<p>The third is whether the idea holds outside the benchmark we built it on.</p>
 						<p>I will come back to these three labels when I show results.</p>
+						<p>If asked whether design questions are a design-science construct. The main
+						   frameworks do not define a separate design-question type. Gregor and Hevner (2013)
+						   place research questions or objectives in the introduction of their publication
+						   schema for design science, and that is where the paper states these three. In
+						   Wieringa's (2014) terms they are knowledge questions about the artifact in context,
+						   because each asks whether a claim holds and is answered with evidence. The design
+						   problem itself is stated by the principle two slides ahead, in aim, mechanism,
+						   context, and rationale form. The DQ1 to DQ3 labels are shorthand for this talk.
+						   The paper lists the questions as first, second, and third.</p>
 					</aside>
 				</section>
 
@@ -857,7 +864,7 @@
 				<!-- 22. references -->
 				<section>
 					<h3>References</h3>
-					<div class="refs smaller" style="column-count:2; column-gap:28px">
+					<div class="refs" style="column-count:2; column-gap:28px; font-size:16px; margin-top:34px">
 						<p>Bang, Y., et al. (2023). A multitask, multilingual, multimodal evaluation of ChatGPT on reasoning, hallucination, and interactivity. <i>IJCNLP-AACL 2023</i>, 675&ndash;718.</p>
 						<p>Chen, L., Zaharia, M., &amp; Zou, J. (2023). FrugalGPT. arXiv:2305.05176.</p>
 						<p>Feldman, S. I. (1979). Make &mdash; a program for maintaining computer programs. <i>Software: Practice and Experience, 9</i>(4), 255&ndash;265.</p>
@@ -873,11 +880,12 @@
 						<p>Wei, J., et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. <i>NeurIPS, 35</i>, 24824&ndash;24837.</p>
 						<p>Whitten, P., Baddam, S. C. R., &amp; Chen, L.-J. (2027). Deterministic-dimension reduction for reliable LLM agents. <i>HICSS-60</i>.</p>
 						<p>Whitten, P., Chen, L.-J., &amp; Baddam, S. (2026). 2.5-D decomposition for LLM-based spatial construction. <i>NAECON 2026</i>, 114&ndash;119.</p>
+						<p>Wieringa, R. J. (2014). <i>Design science methodology for information systems and software engineering</i>. Springer.</p>
 						<p>Yamada, Y., et al. (2024). Evaluating spatial understanding of large language models. <i>TMLR</i>.</p>
 					</div>
-					<p class="smaller">Works cited only in speaker notes and backup slides are listed in the paper.</p>
 					<aside class="notes">
 						<p>Leave up during questions if no backup slide is needed.</p>
+						<p>Other works cited in speaker notes and backup slides are listed in the paper.</p>
 					</aside>
 				</section>
 
@@ -977,22 +985,26 @@
 			https://stackoverflow.com/questions/34706859/set-header-and-footer-reveal-js-presentation
 		-->
 		<style type="text/css">
+			/* both logo files carry transparent padding, so the negative
+			   margins pull the visible marks back toward the corners */
 			#header-left {
 				position: absolute;
-				top: 1.5%;
-				left: 1.5%;
+				top: 0.5%;
+				left: 0.5%;
+				margin: -6px 0 0 -20px;
 			}
 			#header-right {
 				position: absolute;
-				top: 2.5%;
-				right: 2%;
+				top: 0.5%;
+				right: 0.5%;
+				margin: -4px -6px 0 0;
 			}
 		</style>
 
 		<div id="hidden" style="display:none;">
 			<div id="header">
-				<div id="header-left"><img src="./images/hicss60_logo.png" height="56" alt="HICSS-60"></div>
-				<div id="header-right"><img src="./images/RA_Logo_Bug-LeftText_rgb.svg" height="40" alt="Rockwell Automation"></div>
+				<div id="header-left"><img src="./images/hicss60_logo.png" height="100" alt="HICSS-60"></div>
+				<div id="header-right"><img src="./images/RA_Logo_Bug-LeftText_rgb.svg" height="72" alt="Rockwell Automation"></div>
 			</div>
 		</div>
 
