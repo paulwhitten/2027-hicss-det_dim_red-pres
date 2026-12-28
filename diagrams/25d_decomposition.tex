@@ -1,0 +1,123 @@
+% Slide version of the 2.5-D decomposition figure.
+% Copied from dist/naecon2026/figures/25d_decomposition.tex (the paper figure)
+% and re-laid out for a 16:9 slide. The plan and the 3-D build sit side by
+% side, labels are enlarged to stay above the 24 pt floor when the figure is
+% shown about 760 px wide, and the build sequence moved out of the figure into
+% the slide text. The cell counts were dropped because no legible size fits a
+% grid cell.
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{3d,calc,arrows.meta}
+
+\pgfmathsetmacro{\blocksize}{0.55}
+% label font, about 18 pt
+\newcommand{\lbl}{\fontsize{18}{21}\selectfont}
+
+\begin{document}
+\begin{tikzpicture}[>=Stealth]
+
+% ============================================================
+% 2-D PLAN, left
+% ============================================================
+\begin{scope}[shift={(0, 0)}]
+    \pgfmathsetmacro{\cs}{0.42} % cell size
+
+    \foreach \i in {0,...,9} {
+        \draw[gray!35, very thin] (\i*\cs, 0) -- (\i*\cs, 9*\cs);
+        \draw[gray!35, very thin] (0, \i*\cs) -- (9*\cs, \i*\cs);
+    }
+    \draw[black!70, semithick] (0,0) rectangle (9*\cs, 9*\cs);
+
+    % red footprint, x = 4, 5, 6 at z = 5
+    \foreach \cx in {4,5,6} {
+        \fill[red!50!white, draw=red!60!black, semithick]
+            (\cx*\cs, 5*\cs) rectangle ({(\cx+1)*\cs}, 6*\cs);
+    }
+    % blue cell, the drop target, x = 6, z = 3
+    \fill[blue!40!white, draw=blue!60!black, semithick]
+        (6*\cs, 3*\cs) rectangle (7*\cs, 4*\cs);
+
+    \draw[->, thick, black!70] (-0.3, -0.3) -- (9*\cs + 0.5, -0.3)
+        node[right, inner sep=2pt] {\lbl $x$};
+    \draw[->, thick, black!70] (-0.3, -0.3) -- (-0.3, 9*\cs + 0.5)
+        node[above, inner sep=2pt] {\lbl $z$};
+
+    \node[font=\sffamily\bfseries] at (4.5*\cs, 9*\cs + 1.15) {\lbl 2-D plan};
+
+    \coordinate (bluecell) at (7*\cs, 3.5*\cs);
+\end{scope}
+
+% ============================================================
+% 3-D BUILD, right
+% ============================================================
+\begin{scope}[shift={(8.4, 1.4)},
+    x={(0.55cm, -0.28cm)},
+    y={(0cm, 0.7cm)},
+    z={(-0.55cm, -0.28cm)},
+]
+    \newcommand{\block}[4]{% x, y, z, color
+        \pgfmathsetmacro{\bx}{#1*\blocksize}
+        \pgfmathsetmacro{\by}{#2*\blocksize}
+        \pgfmathsetmacro{\bz}{#3*\blocksize}
+        \pgfmathsetmacro{\bs}{\blocksize}
+        \fill[#4!50!white, draw=#4!60!black, line width=0.3pt]
+            (\bx, \by+\bs, \bz) -- (\bx+\bs, \by+\bs, \bz) --
+            (\bx+\bs, \by+\bs, \bz+\bs) -- (\bx, \by+\bs, \bz+\bs) -- cycle;
+        \fill[#4!70!white, draw=#4!60!black, line width=0.3pt]
+            (\bx, \by, \bz+\bs) -- (\bx+\bs, \by, \bz+\bs) --
+            (\bx+\bs, \by+\bs, \bz+\bs) -- (\bx, \by+\bs, \bz+\bs) -- cycle;
+        \fill[#4!40!black, draw=#4!60!black, line width=0.3pt]
+            (\bx+\bs, \by, \bz) -- (\bx+\bs, \by, \bz+\bs) --
+            (\bx+\bs, \by+\bs, \bz+\bs) -- (\bx+\bs, \by+\bs, \bz) -- cycle;
+    }
+
+    \pgfmathsetmacro{\gs}{9*\blocksize}
+
+    \foreach \i in {0,...,9} {
+        \pgfmathsetmacro{\pos}{\i*\blocksize}
+        \draw[gray!30, very thin] (\pos, 0, 0) -- (\pos, 0, \gs);
+        \draw[gray!30, very thin] (0, 0, \pos) -- (\gs, 0, \pos);
+    }
+    \draw[gray!60, thin] (0,0,0) -- (\gs,0,0) -- (\gs,0,\gs) -- (0,0,\gs) -- cycle;
+
+    % red stack of three at (x=4, z=5), then two red blocks along z=5
+    \block{4}{0}{5}{red}
+    \block{4}{1}{5}{red}
+    \block{4}{2}{5}{red}
+    \block{5}{0}{5}{red}
+    \block{6}{0}{5}{red}
+
+    % blue column guides
+    \pgfmathsetmacro{\bcx}{6*\blocksize}
+    \pgfmathsetmacro{\bcz}{3*\blocksize}
+    \foreach \dx/\dz in {0/0, 1/0, 0/1, 1/1} {
+        \draw[blue!40, dashed, thin]
+            (\bcx+\dx*\blocksize, 0, \bcz+\dz*\blocksize) --
+            (\bcx+\dx*\blocksize, 5*\blocksize, \bcz+\dz*\blocksize);
+    }
+
+    % blue block mid-fall, and the drop arrow
+    \block{6}{4}{3}{blue}
+    \draw[->, blue!70!black, line width=1.4pt]
+        (6.5*\blocksize, 3.7*\blocksize, 3.5*\blocksize) --
+        (6.5*\blocksize, 0.6*\blocksize, 3.5*\blocksize);
+
+    \draw[->, thick, black!70] (0,0,0) -- (10.5*\blocksize, 0, 0)
+        node[right, inner sep=2pt] {\lbl $x$};
+    \draw[->, thick, black!70] (0,0,0) -- (0, 6*\blocksize, 0)
+        node[above, inner sep=2pt] {\lbl $y$};
+    \draw[->, thick, black!70] (0,0,0) -- (0, 0, 10.5*\blocksize)
+        node[left, inner sep=2pt] {\lbl $z$};
+
+    \node[font=\sffamily\bfseries, anchor=south] at (9*\blocksize, 10*\blocksize, 0)
+        {\lbl 3-D build};
+
+    \coordinate (bluetop) at (6*\blocksize, 5.2*\blocksize, 3.5*\blocksize);
+\end{scope}
+
+% plan cell to the top of its column
+\draw[->, blue!60!black, dashed, line width=1.4pt]
+    (bluecell) to[out=0, in=160] (bluetop);
+
+\end{tikzpicture}
+\end{document}

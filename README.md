@@ -33,35 +33,44 @@ Press `s` for the speaker view with notes and timing, and `?` for key bindings. 
 | `npm run monitor` | pm2 watcher that re-copies `index.html` into `reveal.js-master/` on change |
 | `npm run stopMonitor` | Stops the watcher |
 | `npm run clean` | Deletes `reveal.js-master/` |
+| `npm run diagrams` | Rebuilds the figure SVGs in `images/` from `diagrams/*.tex` (needs TeX Live) |
+| `npm run diagrams:clean` | Removes the `.aux`, `.log`, and `.pdf` intermediates in `diagrams/` |
 
 Port 8002 avoids colliding with the NAECON deck on 8001. The NAECON README's troubleshooting
 notes (Zscaler and puppeteer, reveal.js 6 plugin paths) apply here unchanged.
 
 ## Structure and timing
 
-The main path is timed at about 20 minutes. The HICSS site says presentations run 10 to 15 minutes
-depending on the session, followed by 10 to 15 minutes of Q&A, and minitrack chairs confirm the
-time per paper on January 5. Each slide's speaker notes open with a timing estimate.
+HICSS asks for a 10 to 15 minute presentation followed by 10 to 15 minutes of Q&A
+(`pres_specs.md`). Minitrack chairs confirm the time per paper at the 5 pm chairs meeting on
+the first day, January 5. The main path is timed at about 12 minutes, and each slide's
+speaker notes open with a timing estimate.
 
-| # | Slide | Design-science role |
+| # | Slide | Role |
 | --- | --- | --- |
-| 1-2 | Title, outline | |
-| 3-4 | Problem, design questions DQ1 to DQ3 | Problem relevance |
-| 5 | Design-science positioning | Improvement contribution, artifact types, artificial summative evaluation |
-| 6 | The design principle | Aim, mechanism, context, rationale |
-| 7-9 | Free and deterministic dimensions, dominance argument, applicability and taxonomy | Principle rationale and constructs |
-| 10-13 | BWIM task, instantiation (+ figure), pipeline, underspecification | Instantiation |
-| 14 | Evaluation design | Maps conditions to DQs |
-| 15-18 | DQ1 ablation (+ reanalysis), DQ2 model and cost (+ edge), DQ3 IGLU, error attribution | Evaluation findings |
-| 19 | Design implications | Design knowledge |
-| 20-21 | Limitations, conclusion | Boundary conditions |
-| 22 | References | |
-| Backup | NAECON relation, cross-model check, prior work on offloading | Q&A |
+| 1 | Title, with collaborators | Promise (spoken) |
+| 2 | The problem, against the best competing entry | Situate, ask the room |
+| 3 | Don't generate what you can compute | Fence against the competition, slogan 1 |
+| 4 | The design principle | Aim, mechanism, context, rationale |
+| 5 | Three design questions | Verbal punctuation, evaluation type |
+| 6 | No height in the plan (2.5-D figure) | The symbol |
+| 7 | DQ1. Component ablation | Evaluation |
+| 8 | DQ2. Smaller model, higher accuracy | The surprise, competition again, slogan 2 |
+| 9 | DQ2. On the edge | Evaluation, skippable |
+| 10 | DQ3. Transfer to IGLU | Evaluation |
+| 11 | Design implications | Design knowledge |
+| 12 | Boundaries | Limitations |
+| 13 | Contributions | Final slide, stays up for Q&A, slogan 3 |
+| Backup | Positioning, instantiation, dominance, taxonomy, pipeline, when to ask, evaluation design, height reanalysis, error attribution, NAECON, cross-model, prior work, references | Q&A |
 
-Vertical sub-slides (press down) hold the 2.5-D figure, the height-rule reanalysis, and the edge
-latency table. For a 15-minute slot, skip the outline, the three vertical sub-slides, the
-pipeline, underspecification, and evaluation-design slides (about 5 minutes, leaving about 15.5), and answer
-from them in Q&A.
+For a 10-minute slot, skip slide 9 and shorten slides 5 and 11, which leaves about 10.5
+minutes. Everything cut from the main path is in a backup slide or the speaker notes.
+
+The structure follows Patrick Winston's "How to Speak" lecture (MIT, 2018). It opens with a
+promise rather than a joke, states the vision and the competition within two minutes, and
+repeats one slogan three times. Each result is numbered DQ1 to DQ3 as verbal punctuation. It
+ends on a Contributions slide and a salute to the audience, not on "thank you". The
+`/how_to_speak_diztalliation` skill in `~/.claude/skills` holds the checklist.
 
 ## Content rules
 
@@ -72,8 +81,12 @@ from them in Q&A.
   colon inside sentences, in slide text and in speaker notes. APA citation separators,
   verbatim reference titles, math, and table placeholders are exempt.
 - **Fonts.** HICSS asks for Verdana, Tahoma, Arial, or Helvetica at 24 pt minimum, without
-  crowded slides. Body text uses the `.mid` class (30px) and dense tables use `.medium` (25px).
-  `.smaller` is only for the references slide.
+  crowded slides. The canvas is 1280 x 720, the standard 16:9 presentation ratio, and
+  reveal.js scales it to the screen, so the floor is measured relative to slide height.
+  24 pt on a 7.5 inch slide is 4.4% of its height, which is 32 px on this canvas. Nothing presented is below 32 px (`.medium`), and body text is 36 px
+  (`.mid`). The one exception is the references slide at the end of the backups, a handout
+  for the PDF export that is not presented. Detail that does not fit goes into speaker
+  notes or a backup slide, not into a smaller font.
 - **Design-science language.** The framing follows `../hiccs/design_science_lang.md`, which
   describes an improvement contribution (Gregor and Hevner, 2013), a principle in aim, mechanism,
   context, rationale form (Gregor, Chandra Kruse, and Seidel, 2020), and an artificial, summative
@@ -82,13 +95,21 @@ from them in Q&A.
 
 ## Figures and logos
 
-- `images/25d_decomposition.svg`, `images/tshape_example.svg`. These are the same TikZ figures as
-  the HICSS paper, copied from the NAECON deck. The sources are in
-  `../dist/naecon2026/figures/*.tex`, and they convert with `pdftocairo -svg`.
+- `diagrams/*.tex` are slide versions of the HICSS paper's TikZ figures, copied from
+  `../dist/naecon2026/figures/*.tex`. Labels are enlarged so they stay above the 24 pt floor
+  at the size each slide shows them, and the 2.5-D figure is re-laid out side by side for
+  16:9, with its build sequence moved into the slide text. `npm run diagrams` (which runs
+  `make -C diagrams`) rebuilds `images/25d_decomposition.svg` and `images/tshape_example.svg`
+  with `pdflatex` and `pdftocairo`, and `npm run diagrams:clean` removes the intermediates.
+  The generated SVGs are committed, so GitHub Pages serves them with no build step. The
+  `.aux`, `.log`, and `.pdf` files in `diagrams/` are intermediates and are gitignored. The
+  paper figures themselves are unchanged.
 - `images/hicss60_logo.png`. The HICSS-60 graphic from hicss.hawaii.edu
   (`wp-content/uploads/2026/01/HICSS_60_NV.png`). The site does not label it as the official
   logo.
 - `images/RA_Logo_*.svg`. Rockwell Automation logos, copied from the NAECON deck.
+- The corner logos appear on the title slide only, in the browser and in the `?print-pdf`
+  export.
 
 ## Publishing to GitHub Pages
 

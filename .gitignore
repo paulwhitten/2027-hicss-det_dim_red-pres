@@ -1,5 +1,11 @@
 node_modules/
 reveal.js-master/
 logs/
+resources/
 master.zip
 .claude/
+# diagrams/ build intermediates. The deck uses the SVGs that
+# `npm run diagrams` writes to images/, and those are committed.
+diagrams/*.aux
+diagrams/*.log
+diagrams/*.pdf
