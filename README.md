@@ -8,7 +8,7 @@ A [reveal.js](https://revealjs.com) deck built on the same setup as the
 [NAECON 2026 deck](https://github.com/paulwhitten/2026-naecon-pres-2.5d-deconstruction).
 `index.html` at the repo root is the only slide source.
 
-- Paper: <https://paul.whitten.dev/Whitten_hicss60_submission.pdf>
+- Paper: the official HICSS-60 proceedings link, to be added here and on the Contributions slide once it is published
 - Paper source: `../hiccs/hicss_submission.tex` in the `build_what_i_mean` workspace
 - Code: <https://github.com/paulwhitten/AgentWhetters-bwim> (tag v1.0.5)
 
@@ -42,8 +42,8 @@ notes (Zscaler and puppeteer, reveal.js 6 plugin paths) apply here unchanged.
 ## Structure and timing
 
 HICSS asks for a 10 to 15 minute presentation followed by 10 to 15 minutes of Q&A
-(`pres_specs.md`). Minitrack chairs confirm the time per paper at the 5 pm chairs meeting on
-the first day, January 5. The main path is timed at about 12 minutes, and each slide's
+(`resources/pres_specs.md`). Minitrack chairs confirm the time per paper at the 5 pm chairs meeting on
+the first day, January 5. The main path is timed at about 12.5 minutes, and each slide's
 speaker notes open with a timing estimate.
 
 | # | Slide | Role |
@@ -63,7 +63,7 @@ speaker notes open with a timing estimate.
 | 13 | Contributions | Final slide, stays up for Q&A, slogan 3 |
 | Backup | Positioning, instantiation, dominance, taxonomy, pipeline, when to ask, evaluation design, height reanalysis, error attribution, NAECON, cross-model, prior work, references | Q&A |
 
-For a 10-minute slot, skip slide 9 and shorten slides 5 and 11, which leaves about 10.5
+For a 10-minute slot, skip slide 9 and shorten slides 5 and 11, which leaves about 11
 minutes. Everything cut from the main path is in a backup slide or the speaker notes.
 
 The structure follows Patrick Winston's "How to Speak" lecture (MIT, 2018). It opens with a
@@ -71,6 +71,14 @@ promise rather than a joke, states the vision and the competition within two min
 repeats one slogan three times. Each result is numbered DQ1 to DQ3 as verbal punctuation. It
 ends on a Contributions slide and a salute to the audience, not on "thank you". The
 `/how_to_speak_diztalliation` skill in `~/.claude/skills` holds the checklist.
+
+`resources/` holds working references that are not published. It contains the HICSS
+presenter guidance (`pres_specs.md`) and a transcript of Winston's lecture
+(`how_to_speak-winston.txt`, from <https://youtu.be/Unzc731iCUY>). The folder is
+gitignored, so the transcript, which is MIT's material, stays out of the repository and out
+of GitHub Pages. Cite transcript line numbers when a slide decision rests on it, for
+example the empowerment promise (lines 41-46), cycling (49-55), contributions as a mirror
+of the opening steps (401-411), and the final Contributions slide (476-485).
 
 ## Content rules
 
@@ -89,9 +97,13 @@ ends on a Contributions slide and a salute to the audience, not on "thank you". 
   notes or a backup slide, not into a smaller font.
 - **Design-science language.** The framing follows `../hiccs/design_science_lang.md`, which
   describes an improvement contribution (Gregor and Hevner, 2013), a principle in aim, mechanism,
-  context, rationale form (Gregor, Chandra Kruse, and Seidel, 2020), and an artificial, summative
-  evaluation (Venable, Pries-Heje, and Baskerville, 2016). The last two citations appear on the
-  slides but are not in the paper's bibliography.
+  context, rationale form (Gregor, Chandra Kruse, and Seidel, 2020), and an artificial
+  evaluation, meaning benchmark tasks rather than deployed use, which is the paper's own
+  wording. The slides do not call the evaluation summative. BWIM failure modes shaped the
+  prompts and enrichment rules before the code was frozen, so development on BWIM was
+  formative. Gregor, Chandra Kruse, and Seidel (2020) is cited in the speaker notes, and
+  Venable, Pries-Heje, and Baskerville (2016) on the backup positioning slide. Neither is in
+  the paper's bibliography.
 
 ## Figures and logos
 

@@ -136,10 +136,10 @@
 						<p>Timing about 30 seconds.</p>
 						<p>Good morning. I am Paul Whitten from Rockwell Automation, and this is joint work
 						   with Sharath Baddam and Li-Jen Chen.</p>
-						<p>Cue, the promise. In the next twelve minutes you will see why the most effective
+						<p>Cue, the promise. In the next 15 minutes you will see how we found the most effective
 						   way to make a language model agent reliable on our task was to stop asking the
-						   model for one number. You will see a small model beat a frontier model because
-						   of it, and you will leave with a design principle you can apply to your own
+						   model for a number. You will see a small model beat a frontier model because
+						   of it, and you will leave with a design principle you may be able to apply to your own
 						   agents.</p>
 					</aside>
 				</section>
@@ -147,25 +147,30 @@
 				<!-- 2. the problem, against the competition -->
 				<section>
 					<h3>The Problem</h3>
-					<img src="./images/tshape_example.svg" style="width:86%; margin:0" alt="T-shape benchmark round">
+					<p class="medium takeaway" style="font-style:italic; margin:10px 0 0 0">&ldquo;Keeping the T shape,
+						extend the existing green structure by adding two green blocks to the longer base.
+						Then add one purple block to each arm.&rdquo;</p>
+					<img src="./images/tshape_example.svg" style="width:80%; margin:0" alt="T-shape benchmark round, before and after the build">
 					<div class="container" style="align-items:flex-start">
-						<ul class="medium col">
-							<li>Public agent competition, BWIM</li>
-							<li>Instruction in, 3-D build out</li>
+						<ul class="medium col" style="margin-top:0">
+							<li>BWIM, a public agent competition</li>
 						</ul>
-						<ul class="medium col">
-							<li>LLM asked for every coordinate</li>
+						<ul class="medium col" style="margin-top:0">
 							<li>Best competing system, GPT-4o, <b>76.3%</b></li>
 						</ul>
 					</div>
 					<p class="cite" style="text-align:left">Sources. Liu et al. (2026), Sandoval Higuera et al. (2026)</p>
 					<aside class="notes">
-						<p>Timing about 75 seconds.</p>
+						<p>Timing about 80 seconds.</p>
 						<p>Build What I Mean is a public agent competition scored on the AgentBeats
 						   platform (Liu et al., 2026). Each round, an agent reads a natural-language
 						   instruction and a starting grid, and must build the target structure. A
 						   correct build earns ten points, a wrong one loses ten, and a clarifying
 						   question costs five.</p>
+						<p>This is a real benchmark instruction, quoted verbatim. The agent has to
+						   recognize the T, work out that the longer base is the stem, extend the stem by
+						   two green blocks, and cap each arm with purple. New blocks are marked with a
+						   plus.</p>
 						<p>Cue, ask the room. Look at the new purple blocks at the ends of the arms. At
 						   what height do they go? Pause about three seconds.</p>
 						<p>On the floor, at height zero, because nothing is under them. You knew at once.
@@ -173,6 +178,9 @@
 						<p>Yet the usual agent design asks the language model to write down all three
 						   coordinates, and models make off-by-one height, duplicate, and stack-count
 						   errors on exactly this kind of tracking (Bang et al., 2023; Yamada et al., 2024).</p>
+						<p>This is not only about blocks. Any agent whose output is partly fixed by physics
+						   or by rules, from robot assembly to industrial control, may face the same
+						   problem.</p>
 						<p>The best competing system we found used GPT-4o, a frontier model, with careful
 						   prompting and questioning, and it reached 76.3 percent (Sandoval Higuera et
 						   al., 2026). That number comes from a single public run log, so treat it as a
@@ -199,7 +207,7 @@
 						error class goes with it</p>
 					<aside class="notes">
 						<p>Timing about 75 seconds.</p>
-						<p>Here is the difference in one picture. The competition, like most agent
+						<p>Here is the difference in one slide. The competition, like most agent
 						   designs, keeps the model responsible for every coordinate and tries to make it
 						   better at producing them. We take the height away from the model entirely.</p>
 						<p>Why that wins. If the model gets a height right with probability one minus
@@ -210,7 +218,7 @@
 						<p>Two assumptions carry this. The code must be correct, which a closed-form
 						   gravity rule makes easy to test. And removing the height must not hurt the
 						   other dimensions. That second one is open, and I return to it at the end.</p>
-						<p>Cue, slogan, first time. Do not generate what you can compute.</p>
+						<p><b>Do not generate what you can compute.</b></p>
 					</aside>
 				</section>
 
@@ -235,8 +243,6 @@
 							<td>Correct code is right whatever the model</td>
 						</tr>
 					</table>
-					<p class="cite" style="text-align:left">An improvement contribution (Gregor &amp; Hevner, 2013),
-						in the format of Gregor et al. (2020)</p>
 					<aside class="notes">
 						<p>Timing about 60 seconds.</p>
 						<p>For a design-science audience, here is the same idea as a design principle, in
@@ -245,11 +251,12 @@
 						<p>In Gregor and Hevner's terms this is an improvement contribution. Unreliable
 						   LLM agents are a known problem, and we offer a better solution for a class of
 						   them, rather than a new kind of artifact.</p>
-						<p>There are two artifacts. The abstract one is the principle. The concrete one
-						   is the construction agent that instantiates it.</p>
+						<p>There are two artifacts. The abstract one is the principle, and the slogan
+						   sums it up. Do not generate what you can compute. The concrete one is the
+						   construction agent that instantiates the principle.</p>
 						<p>The paper also sorts computable dimensions by where the constraint comes from.
 						   Domain laws such as gravity, codified procedural rules, and workflow protocols
-						   such as build before test. That taxonomy is in the backup slides.</p>
+						   such as build before test.</p>
 					</aside>
 				</section>
 
@@ -263,23 +270,12 @@
 							on-device model then compete?</li>
 						<li><span class="tag">DQ3</span> Does it transfer to another benchmark?</li>
 					</ul>
-					<p class="cite" style="text-align:left; margin-top:28px">Artificial, summative
-						evaluation on benchmark tasks (Venable et al., 2016)</p>
 					<aside class="notes">
 						<p>Timing about 30 seconds.</p>
 						<p>Three questions organize the results, and I will number them as I go.
 						   Reliability first, then model size and the edge, then transfer.</p>
-						<p>The evaluation is artificial and summative. Benchmark tasks, one frozen commit,
-						   no deployed users. That bounds what we can claim.</p>
-						<p>If asked whether design questions are a design-science construct. The main
-						   frameworks do not define a separate design-question type. Gregor and Hevner (2013)
-						   place research questions or objectives in the introduction of their publication
-						   schema for design science, and that is where the paper states these three. In
-						   Wieringa's (2014) terms they are knowledge questions about the artifact in context,
-						   because each asks whether a claim holds and is answered with evidence. The design
-						   problem itself is stated by the principle on the previous slide. The DQ1 to DQ3
-						   labels are shorthand for this talk. The paper lists the questions as first,
-						   second, and third.</p>
+						<p>We tested on benchmark tasks, not in a deployed system, and that bounds what we
+						   can claim.</p>
 					</aside>
 				</section>
 
@@ -366,6 +362,7 @@
 					</table>
 					<p class="medium">Mini over GPT-4o by 4.3 pp, \(p &lt; 0.0001\).
 						Prompts were tuned on mini only.</p>
+					<p class="slogan" style="margin:18px 0 0 0">Don&rsquo;t generate what you can compute.</p>
 					<aside class="notes">
 						<p>Timing about 75 seconds.</p>
 						<p>Second question. Same frozen pipeline, only the model changes.</p>
@@ -381,7 +378,7 @@
 						<p>On cost, a full run is about seven cents against a dollar ten, roughly sixteen
 						   times more successful builds per unit cost (L. Chen et al., 2023).</p>
 						<p>Cue, the surprise. The architecture mattered more than the model. Slogan,
-						   second time. Do not generate what you can compute.</p>
+						   second time, now on the slide. Do not generate what you can compute.</p>
 					</aside>
 				</section>
 
@@ -501,31 +498,41 @@
 				<section>
 					<h3>Contributions</h3>
 					<ul class="medium">
-						<li>A design principle and taxonomy for computable LLM outputs</li>
-						<li>A 2.5-D construction agent that instantiates it</li>
-						<li>94.6% with a small model, above GPT-4o and the best competing system,
-							with transfer to the edge and to IGLU</li>
+						<li>A design principle, a taxonomy, and a 2.5-D agent</li>
+						<li><span class="tag">DQ1</span> &minus;28.7 pp without the decomposition</li>
+						<li><span class="tag">DQ2</span> GPT-4o-mini tops GPT-4o and the best competing
+							system, and the pipeline runs on device</li>
+						<li><span class="tag">DQ3</span> Transfer to IGLU, F1 0.723 &rarr; 0.798</li>
 						<li>Five design implications</li>
 					</ul>
 					<p class="slogan" style="margin:20px 0 12px 0">Don&rsquo;t generate what you can compute.</p>
+					<!-- TODO add the official HICSS-60 proceedings link for the paper once it is published -->
 					<p class="medium" style="margin:0">
-						<a href="https://paul.whitten.dev/Whitten_hicss60_submission.pdf">paul.whitten.dev/Whitten_hicss60_submission.pdf</a><br>
 						<a href="https://github.com/paulwhitten/AgentWhetters-bwim">github.com/paulwhitten/AgentWhetters-bwim</a>
 					</p>
 					<aside class="notes">
-						<p>Timing about 45 seconds. Leave this slide up during questions.</p>
-						<p>These are the contributions, and they mirror the steps of the talk. A
-						   principle with a taxonomy. An agent that instantiates it. Evidence that a small
-						   model with the decomposition beats a frontier model and the best competing
-						   entry, and carries over to edge hardware and to a second benchmark. And design
+						<p>Timing about 60 seconds. Leave this slide up during questions.</p>
+						<p>These are the contributions, and they mirror the talk. The principle, its
+						   taxonomy, and the agent that instantiates it. Then one answer for each design
+						   question. Removing the decomposition costs 28.7 points. A small model beats a
+						   frontier model and the best competing system, and the pipeline also runs on
+						   device. And the decomposition alone transfers to IGLU. Finally, five design
 						   implications you can take to other agents.</p>
 						<p>We conjecture that the same holds for terrain-following navigation, robotic
 						   assembly, and code generation under structural constraints, and related work on
 						   deterministic anchoring for code agents points the same way (Lin et al., 2026).
 						   We do not claim it beyond what our two benchmarks show.</p>
-						<p>Cue, slogan, third time, then the closing words. Do not generate what you can
-						   compute. Let the model do language and planning, and let code do what the task
-						   already determines.</p>
+						<p>Cue, close the loop. At the start I asked where the purple blocks go. You knew
+						   at once, because gravity decides, and now the agent does not have to guess
+						   either.</p>
+						<p>I promised three things. First, the most effective way to make our agent
+						   reliable was to stop asking the model for one number, the height. Second,
+						   because of that, a small model beat a frontier model. Third, a design principle
+						   you may be able to apply to your own agents. Look for the outputs your task
+						   already determines, and compute them.</p>
+						<p>Cue, slogan, then the closing words. Do not generate what you can compute. Let
+						   the model do language and planning, and let code do what the task already
+						   determines.</p>
 						<p>Salute the audience rather than ending on thank you. For example, HICSS is one
 						   of the few venues where design science is the shared language, and I am glad to
 						   bring this work here. I look forward to your questions.</p>
@@ -557,15 +564,14 @@
 						</tr>
 						<tr>
 							<td><b>Evaluation</b></td>
-							<td>Artificial, summative <span class="cite">(Venable et al., 2016)</span></td>
+							<td>Artificial, benchmark tasks rather than deployed use <span class="cite">(Venable et al., 2016)</span></td>
 						</tr>
 					</table>
 					<aside class="notes">
 						<p>Design science research produces artifact knowledge such as principles, methods,
 						   and constructs (Hevner et al., 2004).</p>
 						<p>Improvement means a better solution to a known problem. Artificial because the
-						   evaluation uses benchmark tasks, not a deployed system with real users.
-						   Summative because the artifact was frozen and then assessed.</p>
+						   evaluation uses benchmark tasks, not a deployed system with real users.</p>
 					</aside>
 				</section>
 
@@ -799,7 +805,7 @@
 				// slide numbers show in the speaker view only, which keeps the
 				// slides clean and still lets the presenter jump during Q&A
 				slideNumber: true,
-				showSlideNumber: 'speaker',
+				showSlideNumber: 'all',
 				// 16:9, the standard presentation and PowerPoint ratio
 				width: 1280,
 				height: 720
@@ -811,26 +817,21 @@
 			https://stackoverflow.com/questions/34706859/set-header-and-footer-reveal-js-presentation
 		-->
 		<style type="text/css">
-			/* both logo files carry transparent padding, so the negative
-			   margins pull the visible marks back toward the corners */
-			#header-left {
+			/* the HICSS logo is centered at the top of the title slide. The
+			   margins offset the uneven transparent padding in the file.
+			   The Rockwell Automation logo sits at the bottom of the title slide. */
+			#header-center {
 				position: absolute;
 				top: 0.5%;
-				left: 0.5%;
-				margin: -6px 0 0 -20px;
-			}
-			#header-right {
-				position: absolute;
-				top: 0.5%;
-				right: 0.5%;
-				margin: -4px -6px 0 0;
+				left: 50%;
+				transform: translateX(-50%);
+				margin: -6px 0 0 9px;
 			}
 		</style>
 
 		<div id="hidden" style="display:none;">
 			<div id="header">
-				<div id="header-left"><img src="./images/hicss60_logo.png" height="100" alt="HICSS-60"></div>
-				<div id="header-right"><img src="./images/RA_Logo_Bug-LeftText_rgb.svg" height="72" alt="Rockwell Automation"></div>
+				<div id="header-center"><img src="./images/hicss60_logo.png" height="100" alt="HICSS-60"></div>
 			</div>
 		</div>
 
