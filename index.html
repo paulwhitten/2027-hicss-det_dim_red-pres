@@ -245,15 +245,15 @@
 					</table>
 					<aside class="notes">
 						<p>Timing about 60 seconds.</p>
-						<p>For a design-science audience, here is the same idea as a design principle, in
-						   the aim, mechanism, context, rationale form of Gregor, Chandra Kruse, and
-						   Seidel (2020).</p>
-						<p>In Gregor and Hevner's terms this is an improvement contribution. Unreliable
-						   LLM agents are a known problem, and we offer a better solution for a class of
+						<p>For a design-science audience, here is the same idea as a design principle,
+						   stated as aim, mechanism, context, and rationale.</p>
+						<p>In design-science terms this is an improvement contribution. Unreliable LLM
+						   agents are a known problem, and we offer a better solution for a class of
 						   them, rather than a new kind of artifact.</p>
-						<p>There are two artifacts. The abstract one is the principle, and the slogan
-						   sums it up. Do not generate what you can compute. The concrete one is the
-						   construction agent that instantiates the principle.</p>
+						<p>There are two artifacts, one abstract and the other concrete. The abstract one
+						   is the principle, and the slogan sums it up. Do not generate what you can
+						   compute. The concrete artifact is the construction agent that instantiates
+						   the principle.</p>
 						<p>The paper also sorts computable dimensions by where the constraint comes from.
 						   Domain laws such as gravity, codified procedural rules, and workflow protocols
 						   such as build before test.</p>
@@ -296,23 +296,21 @@
 							</ol>
 						</div>
 					</div>
-					<p class="medium">2.5-D. Code drops each block to the lowest empty cell.</p>
+					<p class="medium">2.5-D. Like Connect Four, code drops each block to the lowest empty cell.</p>
 					<aside class="notes">
 						<p>Timing about 60 seconds.</p>
 						<p>This is the picture to remember.</p>
-						<p>On the left is the plan from the language model, horizontal positions only. On
-						   the right of the slide is the same plan as text. Stack three red at 5, 6, place
-						   red at 6, 6 and 7, 6, then blue at 7, 4. Not one height anywhere.</p>
-						<p>In the middle is the executor's 3-D result. The stack becomes a column at
-						   heights zero, one, and two, and the blue block drops to the lowest empty cell.</p>
-						<p>The plan format has no height field, and none of the nine worked examples in
-						   the prompt shows one, so there is nothing to imitate. If a column is full, the
-						   executor rejects the action.</p>
-						<p>We call it 2.5-D after Marr's 2.5-D sketch (Marr, 1982). The plan is two
-						   dimensional and the third dimension is derived.</p>
-						<p>Around this sits a short pipeline. Parse, analyze shapes, plan with the LLM,
-						   verify, execute, and format. Only the plan step calls the model. The details
-						   are in the backup slides, and code, prompts, and logs are public at tag v1.0.5.</p>
+						<p>When I first sketched this approach, I thought of Connect Four. The player
+						   chooses only a column along the top, and gravity decides how high the disc
+						   lands. A choice in one dimension fills a two dimensional grid.</p>
+						<p>We do the same thing one dimension up. The language model chooses cells on the
+						   two dimensional floor, on the left, and the order of its actions fills the
+						   three dimensional build. The plan, listed on the right, has no height
+						   anywhere.</p>
+						<p>The red stack becomes a column at heights zero, one, and two, and the blue
+						   block drops to the lowest empty cell. If a column is full, the executor
+						   rejects the action.</p>
+						<p>We call it 2.5-D after Marr's 2.5-D sketch (Marr, 1982).</p>
 					</aside>
 				</section>
 
