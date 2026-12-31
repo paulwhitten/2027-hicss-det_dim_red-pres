@@ -52,8 +52,8 @@ speaker notes open with a timing estimate.
 | 2 | The problem, against the best competing system | Situate |
 | 3 | Don't generate what you can compute | Fence against the competition, slogan 1 |
 | 4 | The design principle | Aim, mechanism, context, rationale |
-| 5 | Three design questions | Verbal punctuation, evaluation type |
-| 6 | No height in the plan (2.5-D figure) | The symbol, ask the room, Connect Four story |
+| 5 | No height in the plan (2.5-D figure) | The symbol, ask the room, Connect Four story |
+| 6 | Three design questions | Verbal punctuation, roadmap into the results |
 | 7 | DQ1. Component ablation | Evaluation |
 | 8 | DQ2. Smaller model, higher accuracy | The surprise, competition again, slogan 2 |
 | 9 | DQ2. On the edge | Evaluation, skippable |
@@ -63,7 +63,7 @@ speaker notes open with a timing estimate.
 | 13 | Contributions | Final slide, stays up for Q&A, slogan 3 |
 | Backup | Positioning, instantiation, dominance, taxonomy, pipeline, when to ask, evaluation design, height reanalysis, error attribution, NAECON, cross-model, prior work, references | Q&A |
 
-For a 10-minute slot, skip slide 9 and shorten slides 5 and 11, which leaves about 11
+For a 10-minute slot, skip slide 9 and shorten slides 6 and 11, which leaves about 11
 minutes. Everything cut from the main path is in a backup slide or the speaker notes.
 
 The structure follows Patrick Winston's "How to Speak" lecture (MIT, 2018). It opens with a
