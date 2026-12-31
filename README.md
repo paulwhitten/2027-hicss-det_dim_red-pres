@@ -49,11 +49,11 @@ speaker notes open with a timing estimate.
 | # | Slide | Role |
 | --- | --- | --- |
 | 1 | Title, with collaborators | Promise (spoken) |
-| 2 | The problem, against the best competing entry | Situate, ask the room |
+| 2 | The problem, against the best competing system | Situate |
 | 3 | Don't generate what you can compute | Fence against the competition, slogan 1 |
 | 4 | The design principle | Aim, mechanism, context, rationale |
 | 5 | Three design questions | Verbal punctuation, evaluation type |
-| 6 | No height in the plan (2.5-D figure) | The symbol |
+| 6 | No height in the plan (2.5-D figure) | The symbol, ask the room, Connect Four story |
 | 7 | DQ1. Component ablation | Evaluation |
 | 8 | DQ2. Smaller model, higher accuracy | The surprise, competition again, slogan 2 |
 | 9 | DQ2. On the edge | Evaluation, skippable |

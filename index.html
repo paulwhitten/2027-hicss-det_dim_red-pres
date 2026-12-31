@@ -161,7 +161,7 @@
 					</div>
 					<p class="cite" style="text-align:left">Sources. Liu et al. (2026), Sandoval Higuera et al. (2026)</p>
 					<aside class="notes">
-						<p>Timing about 80 seconds.</p>
+						<p>Timing about 70 seconds.</p>
 						<p>Build What I Mean is a public agent competition scored on the AgentBeats
 						   platform (Liu et al., 2026). Each round, an agent reads a natural-language
 						   instruction and a starting grid, and must build the target structure. A
@@ -171,11 +171,8 @@
 						   recognize the T, work out that the longer base is the stem, extend the stem by
 						   two green blocks, and cap each arm with purple. New blocks are marked with a
 						   plus.</p>
-						<p>Cue, ask the room. Look at the new purple blocks at the ends of the arms. At
-						   what height do they go? Pause about three seconds.</p>
-						<p>On the floor, at height zero, because nothing is under them. You knew at once.
-						   Gravity decides. A block rests on the floor or on the block below it.</p>
-						<p>Yet the usual agent design asks the language model to write down all three
+						<p>Every block rests on the floor or on the block below it, so gravity already
+						   fixes each height. Yet the usual agent design asks the language model to write down all three
 						   coordinates, and models make off-by-one height, duplicate, and stack-count
 						   errors on exactly this kind of tracking (Bang et al., 2023; Yamada et al., 2024).</p>
 						<p>This is not only about blocks. Any agent whose output is partly fixed by physics
@@ -298,8 +295,10 @@
 					</div>
 					<p class="medium">2.5-D. Like Connect Four, code drops each block to the lowest empty cell.</p>
 					<aside class="notes">
-						<p>Timing about 60 seconds.</p>
+						<p>Timing about 70 seconds.</p>
 						<p>This is the picture to remember.</p>
+						<p>Cue, ask the room. Who has played Connect Four? Raise a hand. Pause for the
+						   show of hands.</p>
 						<p>When I first sketched this approach, I thought of Connect Four. The player
 						   chooses only a column along the top, and gravity decides how high the disc
 						   lands. A choice in one dimension fills a two dimensional grid.</p>
@@ -520,9 +519,8 @@
 						   assembly, and code generation under structural constraints, and related work on
 						   deterministic anchoring for code agents points the same way (Lin et al., 2026).
 						   We do not claim it beyond what our two benchmarks show.</p>
-						<p>Cue, close the loop. At the start I asked where the purple blocks go. You knew
-						   at once, because gravity decides, and now the agent does not have to guess
-						   either.</p>
+						<p>Cue, close the loop. In Connect Four, nobody asks the player how high the disc
+						   will land. Now nobody asks our agent how high a block will land either.</p>
 						<p>I promised three things. First, the most effective way to make our agent
 						   reliable was to stop asking the model for one number, the height. Second,
 						   because of that, a small model beat a frontier model. Third, a design principle
