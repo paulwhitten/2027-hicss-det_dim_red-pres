@@ -61,7 +61,7 @@ speaker notes open with a timing estimate.
 | 11 | Design implications | Design knowledge |
 | 12 | Boundaries | Limitations |
 | 13 | Contributions | Final slide, stays up for Q&A, slogan 3 |
-| Backup | Positioning, instantiation, dominance, taxonomy, pipeline, when to ask, evaluation design, height reanalysis, error attribution, NAECON, cross-model, prior work, references | Q&A |
+| 14 (down) | Backup stack, one vertical column below the Backup divider. Positioning, instantiation, dominance, taxonomy, pipeline, when to ask, evaluation design, height reanalysis, error attribution, NAECON, cross-model, edge energy, prior work, and two hidden references slides | Q&A |
 
 For a 10-minute slot, skip slide 9 and shorten slides 6 and 11, which leaves about 11
 minutes. Everything cut from the main path is in a backup slide or the speaker notes.
@@ -92,8 +92,10 @@ of the opening steps (401-411), and the final Contributions slide (476-485).
   crowded slides. The canvas is 1280 x 720, the standard 16:9 presentation ratio, and
   reveal.js scales it to the screen, so the floor is measured relative to slide height.
   24 pt on a 7.5 inch slide is 4.4% of its height, which is 32 px on this canvas. Nothing presented is below 32 px (`.medium`), and body text is 36 px
-  (`.mid`). The one exception is the references slide at the end of the backups, a handout
-  for the PDF export that is not presented. Detail that does not fit goes into speaker
+  (`.mid`). The two references slides at the end of the backups use 16 px, but they are
+  hidden with `data-visibility="hidden"`, so they appear in neither the presentation nor
+  the PDF export. Remove that attribute, or add `?showHiddenSlides=true` to the URL, to
+  show them. They list every work cited in the slides and notes. Detail that does not fit goes into speaker
   notes or a backup slide, not into a smaller font.
 - **Design-science language.** The framing follows `../hiccs/design_science_lang.md`, which
   describes an improvement contribution (Gregor and Hevner, 2013), a principle in aim, mechanism,
