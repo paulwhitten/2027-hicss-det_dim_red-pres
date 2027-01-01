@@ -52,6 +52,20 @@
 				color: #23407e;
 			}
 			.cite { color: #555; font-size: 32px; }
+			/* a source line pinned to the bottom of the slide, like a footnote.
+			   The slide gets the full canvas height so Reveal does not re-center
+			   it, and the body is centered by hand so titles stay where the
+			   other slides put them. */
+			.reveal .slides section.has-footnote { height: 720px; box-sizing: border-box; }
+			.has-footnote .body {
+				position: absolute; left: 0; right: 0; top: 50%;
+				transform: translateY(-50%);
+			}
+			.has-footnote .footnote {
+				position: absolute; left: 0; bottom: 14px; margin: 0;
+				color: #555; font-size: 32px; text-align: left;
+				border-top: 1px solid #bbb; padding-top: 4px;
+			}
 			/* the one-line takeaway at the bottom of a slide */
 			.takeaway {
 				border-left: 6px solid #23407e;
@@ -408,28 +422,39 @@
 				</section>
 
 				<!-- 10. DQ3 IGLU transfer -->
-				<section>
-					<h3>DQ3. Transfer to IGLU</h3>
-					<p class="medium" style="margin-bottom:0">Block F1, 500 gravity-compatible tasks</p>
-					<p class="bignum" style="margin-top:8px">0.723 &rarr; 0.798</p>
-					<ul class="medium">
-						<li>Independent benchmark, decomposition only</li>
-						<li>Paired \(t(499) = 5.76\), \(p &lt; 10^{-8}\), \(d = 0.26\)</li>
-					</ul>
-					<p class="cite" style="text-align:left">IGLU, Kiseleva et al. (2022)</p>
+				<section class="has-footnote">
+					<div class="body">
+						<h3>DQ3. Transfer to IGLU</h3>
+						<p class="medium" style="margin-bottom:0">Block F1, 500 gravity-compatible tasks</p>
+						<p class="bignum" style="margin-top:8px">0.723 &rarr; 0.798</p>
+						<ul class="medium">
+							<li>Independent benchmark, decomposition only</li>
+							<li>Paired \(t(499) = 5.76\), \(p &lt; 10^{-8}\), \(d = 0.26\)</li>
+						</ul>
+					</div>
+					<p class="footnote"><a href="https://github.com/microsoft/iglu-datasets">IGLU dataset</a>, Kiseleva et al. (2022)</p>
 					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
+						<p>Timing about 55 seconds.</p>
 						<p>Third question, transfer. We took only the decomposition, with no enrichment,
 						   verifier, or questions, to IGLU, a separate collaborative building dataset with
 						   a larger grid and different instructions.</p>
-						<p>Block F1 rose from 0.723 to 0.798 on 500 tasks. The 95 percent confidence
-						   interval on the gain is 0.050 to 0.101. It also holds on a second set of 500
-						   additive-only tasks, 0.776 to 0.820.</p>
-						<p>The effect is modest, d of 0.26. That is what we expected, since none of the
-						   BWIM-specific machinery came along.</p>
+						<p>Block F1 rose from 0.723 to 0.798 on 500 tasks. F1 runs from 0 to 1, so the
+						   gain is 0.075, or about 7.5 points out of 100.</p>
+						<p>We ran the same 500 tasks with and without the decomposition, so we used a
+						   paired t test on the per-task differences. The p value is below one in a
+						   hundred million. If the decomposition had no effect, a gain this large would
+						   be very unlikely to appear by chance.</p>
+						<p>The p value says the gain is unlikely to be chance. The effect size, d of 0.26,
+						   says how large it is, and by the usual rule of thumb that is small. That is
+						   what we expected, since none of the BWIM-specific machinery came along.</p>
 						<p>One boundary showed up here. Some IGLU targets have floating blocks, which
 						   gravity does not explain, so we used only gravity-compatible tasks. Knowing
 						   when a constraint fails to hold is itself a reasoning task.</p>
+						<p>If asked for more detail, the confidence interval and a second check on 500
+						   additive-only tasks are in the Findings section of the paper.</p>
+						<p>If asked about the metric, block F1 gives partial credit. It compares the
+						   occupied cells and their colors with the target. One wrong block out of ten
+						   still scores about 0.9, where pass or fail accuracy would score zero.</p>
 					</aside>
 				</section>
 
@@ -468,24 +493,27 @@
 				<section>
 					<h3>Boundaries</h3>
 					<ul class="mid">
-						<li>Full pipeline tested on one benchmark</li>
-						<li>Needs a constraint, like gravity, that fixes a dimension</li>
-						<li>Prompts tuned on GPT-4o-mini only</li>
-						<li>Gains should narrow as models err less</li>
+						<li>Full system tested on one benchmark</li>
+						<li>Works only where a rule fixes part of the answer</li>
+						<li>Prompts tuned on the small model only</li>
+						<li>Helps less as models improve</li>
 					</ul>
 					<aside class="notes">
 						<p>Timing about 40 seconds.</p>
-						<p>The evaluation is artificial and bounded. One primary benchmark with a full
-						   ablation, and one transfer benchmark for the decomposition alone.</p>
-						<p>The principle needs a constraint that fixes a dimension. Free-form 3-D
-						   placement or rotation would need a different decomposition.</p>
-						<p>The model comparison cannot separate architecture from prompt tuning, because
-						   only 4o-mini was tuned.</p>
-						<p>The dominance argument assumes that generating the computable dimension jointly
-						   does not improve the free ones. We do not know of evidence either way.</p>
-						<p>And the boundary moves with capability. As models make fewer errors on a
-						   computable dimension, the gain from offloading it narrows. The value is largest
-						   for smaller and cheaper models.</p>
+						<p>Four limits, so you know how far to trust these results.</p>
+						<p>First, we tested the full system on one benchmark. On the second one, IGLU, we
+						   tested only the 2.5-D idea. Both are benchmarks, not real users.</p>
+						<p>Second, the idea works only when a rule, like gravity, fixes part of the
+						   answer. If nothing fixes it, there is nothing to compute.</p>
+						<p>Third, we tuned our prompts on the small model only. So part of why the small
+						   model won may be that tuning, not the design alone.</p>
+						<p>Fourth, as models get better, computing part of the answer for them helps
+						   less. The gain is largest for smaller and cheaper models.</p>
+						<p>If asked about rotation or free placement, those would need a different split
+						   between what the model writes and what code computes.</p>
+						<p>If asked about the dominance argument, it assumes that writing the height does
+						   not help the model get the other coordinates right. We do not know of evidence
+						   either way.</p>
 					</aside>
 				</section>
 
@@ -524,13 +552,10 @@
 						   because of that, a small model beat a frontier model. Third, a design principle
 						   you may be able to apply to your own agents. Look for the outputs your task
 						   already determines, and compute them.</p>
-						<p>Cue, slogan, then the closing words. Do not generate what you can compute. Let
+						<p>Do not generate what you can compute. Let
 						   the model do language and planning, and let code do what the task already
 						   determines.</p>
-						<p>Salute the audience rather than ending on thank you. For example, HICSS is one
-						   of the few venues where design science is the shared language, and I am glad to
-						   bring this work here. I look forward to your questions.</p>
-						<p>If applause starts, a quiet thank you is fine.</p>
+						<p>I look forward to your questions.</p>
 					</aside>
 				</section>
 
