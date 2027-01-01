@@ -152,9 +152,8 @@
 						<p>Timing about 30 seconds.</p>
 						<p>Good morning. I am Paul Whitten from Rockwell Automation, and this is joint work
 						   with Sharath Baddam and Li-Jen Chen.</p>
-						<p>In the next 15 minutes you will see how we found the most effective
-						   way to make a language model agent reliable on our task was to stop asking the
-						   model for a number. Becasue of this, you will see a small model beat a frontier model,
+						<p>In the next 15 minutes you will see that the most effective way to make a language model agent reliable on our task was to stop asking the
+						   model for a number. Because of this, you will see a small model beat a frontier model,
 						   and you will leave with a design principle you may be able to apply to your own
 						   agents.</p>
 					</aside>
@@ -178,7 +177,7 @@
 					<p class="cite" style="text-align:left">Sources. Liu et al. (2026), Sandoval Higuera et al. (2026)</p>
 					<aside class="notes">
 						<p>Build What I Mean is a public agent benchmark scored on the AgentBeats
-						   competition platform that we participated in in 2026(Liu et al., 2026).
+						   competition platform, where we competed in 2026 (Liu et al., 2026).
 						   Each round, an agent reads a natural-language
 						   instruction and a starting grid, and must build the target structure. A
 						   correct build earns ten points, a wrong one loses ten, and a clarifying
@@ -291,7 +290,7 @@
 						<p>Who has played Connect Four? Raise a hand. Pause for the
 						   show of hands.</p>
 						<p>When I first sketched this approach, I thought of Connect Four. Players
-						   chooses only a column along the top, and gravity decides how high the disc
+						   choose only a column along the top, and gravity decides how high the disc
 						   lands. A choice in one dimension fills a two dimensional grid.</p>
 						<p>We do the same thing one dimension up. The language model chooses cells on the
 						   two dimensional floor, on the left, and the order of its actions fills the
@@ -373,7 +372,7 @@
 					<aside class="notes">
 						<p>Second question about model size. We used the same frozen pipeline, only the model changes.</p>
 						<p>GPT-4o-mini beats GPT-4o by 4.3 points.</p>
-						<p>A notethat we tuned every prompt and rule on 4o-mini because it is
+						<p>One caveat. We tuned every prompt and rule on 4o-mini because it is
 						   about sixteen times cheaper, so GPT-4o ran untuned and its number may be low.</p>
 						<p>Now read the table against the competition. GPT-4o asked for full 3-D
 						   coordinates, in our own controlled ablation, reaches 79.4 percent over eight
@@ -453,9 +452,9 @@
 					</ol>
 					<aside class="notes">
 						<p>These are the design knowledge outputs.</p>
-						<p>first. Look for output dimensions that are functions of task state and take them
-						   out of the model's responsibility Removing a dimension removes its error class.</p>
-						<p>Second. Decompose by competency. Keep language handling a models responsibility and
+						<p>First. Look for output dimensions that are functions of task state and take them
+						   out of the model's responsibility. Removing a dimension removes its error class.</p>
+						<p>Second. Decompose by competency. Keep language handling the model's responsibility and
 						   computation a code responsibility.</p>
 						<p>Third. Compare designs on cost per unit of reliability, seven cents at 94.6 percent
 						   against a dollar ten at 90.3 percent.</p>
