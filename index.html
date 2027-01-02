@@ -11,25 +11,22 @@
 		<link rel="stylesheet" href="dist/theme/white.css" id="theme">
 
 		<style>
-			/* HICSS presenter guidance: Verdana, Tahoma, Arial, or Helvetica,
-			   minimum 24 pt, do not crowd slides with text */
+			/* HICSS presenter guidance. Verdana, Tahoma, Arial, or Helvetica,
+			   minimum 24 pt, do not crowd slides with text.
+			   24 pt on a 7.5 inch slide is 4.4% of slide height, which is 32 px on
+			   this 1280 x 720 (16:9) canvas, so no presented text is below 32 px. */
 			.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
 				font-family: Arial, Helvetica, sans-serif;
 			}
 			.reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5 {
 				text-transform: none;
 			}
-			/* keep long titles clear of the corner logos */
-			.reveal h2, .reveal h3, .reveal h4 {
-				padding: 0 12%;
-				box-sizing: border-box;
-			}
-			/* size scale. Body text should be .mid or larger. .medium is for
-			   dense tables and captions, .smaller only for references and footers */
+			/* size scale. 32 px is the floor for anything presented.
+			   .smaller is only for the references handout slide. */
 			.smaller { font-size: 18px; }
-			.medium  { font-size: 25px; }
-			.mid     { font-size: 30px; }
-			.large   { font-size: 35px; }
+			.medium  { font-size: 32px; }
+			.mid     { font-size: 36px; }
+			.large   { font-size: 42px; }
 
 			table, td, th {
 				border: 1px solid #bbb;
@@ -41,12 +38,12 @@
 			}
 			.reveal table th { background: #f0f0f0; }
 			.reveal img { border: 0; background: transparent; }
-			.container { display: flex; }
+			.container { display: flex; align-items: center; }
 			.col { flex: 1; }
 			.hilite { background: #fff3cd; font-weight: bold; }
 			.num { text-align: right; }
 			.reveal .katex { font-size: 1.1em; }
-			.eq { font-size: 0.62em; }
+			.eq { font-size: 0.8em; }
 			/* design-science labels, for example DQ1 or Aim */
 			.tag {
 				display: inline-block;
@@ -54,7 +51,21 @@
 				font-weight: bold;
 				color: #23407e;
 			}
-			.cite { color: #555; font-size: 0.8em; }
+			.cite { color: #555; font-size: 32px; }
+			/* a source line pinned to the bottom of the slide, like a footnote.
+			   The slide gets the full canvas height so Reveal does not re-center
+			   it, and the body is centered by hand so titles stay where the
+			   other slides put them. */
+			.reveal .slides section.has-footnote { height: 720px; box-sizing: border-box; }
+			.has-footnote .body {
+				position: absolute; left: 0; right: 0; top: 50%;
+				transform: translateY(-50%);
+			}
+			.has-footnote .footnote {
+				position: absolute; left: 0; bottom: 14px; margin: 0;
+				color: #555; font-size: 32px; text-align: left;
+				border-top: 1px solid #bbb; padding-top: 4px;
+			}
 			/* the one-line takeaway at the bottom of a slide */
 			.takeaway {
 				border-left: 6px solid #23407e;
@@ -62,38 +73,64 @@
 				text-align: left;
 				background: #f4f6fb;
 			}
+			/* the slogan, repeated at the start, middle, and end */
+			.slogan {
+				font-size: 44px;
+				font-weight: bold;
+				color: #23407e;
+			}
+			/* fence. the competing approach beside ours */
+			.fence { display: flex; gap: 24px; margin-top: 24px; }
+			.fence .box {
+				flex: 1;
+				border: 3px solid #999;
+				border-radius: 8px;
+				padding: 12px 18px;
+				text-align: left;
+				font-size: 34px;
+				background: #f6f6f6;
+			}
+			.fence .box.ours { border-color: #23407e; background: #e8eef9; }
+			.fence .boxhead { font-weight: bold; margin: 0 0 12px 0; color: #333; }
+			.fence .box.ours .boxhead { color: #23407e; }
+			.fence .box p { margin: 0 0 12px 0; }
+			.bignum { font-size: 64px; font-weight: bold; color: #23407e; }
 			/* pipeline flow diagram */
 			.flow {
 				display: flex;
 				justify-content: center;
 				align-items: stretch;
-				gap: 6px;
+				gap: 4px;
 				margin: 18px 0;
 			}
 			.flow .stage {
 				flex: 1;
 				border: 2px solid #888;
 				border-radius: 6px;
-				padding: 10px 4px;
-				font-size: 24px;
+				padding: 10px 2px;
+				font-size: 32px;
 				background: #fafafa;
 			}
 			.flow .stage.llm { border-color: #b8860b; background: #fff3cd; }
 			.flow .stage.det { border-color: #23407e; background: #e8eef9; }
-			.flow .arrow { align-self: center; font-size: 28px; color: #666; }
+			.flow .arrow { align-self: center; font-size: 32px; color: #666; }
 			/* breathing room between a table and the text under it */
 			.reveal table + ul, .reveal table + p { margin-top: 16px; }
 			.reveal .refs { text-align: left; }
 			.reveal .refs p { margin: 0 0 6px 0; padding-left: 1.5em; text-indent: -1.5em; }
+			/* the reveal.js reset sets font: inherit on i, so restore APA italics */
+			.reveal .refs i { font-style: italic; }
 		</style>
 	</head>
 	<body>
 		<div class="reveal">
 			<div class="slides">
 
+				<!-- ======== main path, about 12 minutes ======== -->
+
 				<!-- 1. title -->
 				<section>
-					<h3 style="padding:0 6%; margin-top:70px">
+					<h3 style="padding:0 6%; margin-top:56px">
 						<a href="https://paulwhitten.github.io/2027-hicss-det_dim_red-pres/" style="color: inherit; text-decoration: none;">Deterministic-Dimension Reduction for Reliable LLM Agents</a>
 					</h3>
 					<p class="mid"><i>A Design-Science Study of Spatial Construction and Edge Deployment</i></p>
@@ -105,862 +142,691 @@
 						<a href="https://www.rockwellautomation.com">Rockwell Automation</a>
 					</div>
 
-					<br>
-
-					<div class="medium">
-						<a href="https://hicss.hawaii.edu/">60th Hawaii International Conference on System Sciences (HICSS-60)</a><br>
-						Hilton Waikoloa Village, Big Island, Hawaii, January 5-8, 2027
+					<div class="medium" style="margin-top:12px">
+						<a href="https://hicss.hawaii.edu/">HICSS-60</a>, Hilton Waikoloa Village, January 5-8, 2027
 					</div>
 
-					<img src="./images/RA_Logo_Bug-OneLine_rgb.svg" alt="Rockwell Automation Logo" height="90">
+					<img src="./images/RA_Logo_Bug-OneLine_rgb.svg" alt="Rockwell Automation Logo" height="64">
 
 					<aside class="notes">
 						<p>Timing about 30 seconds.</p>
-						<p>Good morning. I am Paul Whitten from Rockwell Automation. This is joint work
+						<p>Good morning. I am Paul Whitten from Rockwell Automation, and this is joint work
 						   with Sharath Baddam and Li-Jen Chen.</p>
-						<p>The paper is a design-science study. The contribution is a design principle for
-						   LLM agents, and a spatial construction agent is how we test it.</p>
+						<p>In the next 15 minutes you will see that the most effective way to make a language model agent reliable on our task was to stop asking the
+						   model for a number. Because of this, you will see a small model beat a frontier model,
+						   and you will leave with a design principle you may be able to apply to your own
+						   agents.</p>
 					</aside>
 				</section>
 
-				<!-- 2. outline -->
-				<section>
-					<h2>Outline</h2>
-					<ul class="mid">
-						<li>Problem and design questions</li>
-						<li>Design-science positioning</li>
-						<li>The design principle</li>
-						<li>Artifact. A 2.5-D construction agent</li>
-						<li>Evaluation and findings</li>
-						<li>Design implications</li>
-						<li>Limitations and conclusion</li>
-					</ul>
-					<aside class="notes">
-						<p>Timing about 20 seconds.</p>
-						<p>The talk follows the usual design-science arc. Problem, principle, artifact,
-						   evaluation, and the design knowledge we take away.</p>
-					</aside>
-				</section>
-
-				<!-- 3. problem -->
+				<!-- 2. the problem, against the competition -->
 				<section>
 					<h3>The Problem</h3>
-					<hr>
-					<ul class="mid">
-						<li>Physical and logical constraints make some output dimensions
-							<b>computable</b>, not learnable</li>
-						<li>Typical agent designs still ask the LLM to generate every dimension</li>
-						<li>Errors then appear in dimensions the model never needed to produce</li>
-						<li>Example. In a gravity-bound block grid, the height of a new block follows
-							from column occupancy</li>
-						<li>LLMs asked for full 3-D coordinates make off-by-one height, duplicate, and
-							stack-count errors <span class="cite">(Bang et al., 2023; Yamada et al., 2024)</span></li>
-					</ul>
+					<p class="medium takeaway" style="font-style:italic; margin:10px 0 0 0">&ldquo;Keeping the T shape,
+						extend the existing green structure by adding two green blocks to the longer base.
+						Then add one purple block to each arm.&rdquo;</p>
+					<img src="./images/tshape_example.svg" style="width:80%; margin:0" alt="T-shape benchmark round, before and after the build">
+					<div class="container" style="align-items:flex-start">
+						<ul class="medium col" style="margin-top:0">
+							<li>BWIM, a public agent competition</li>
+						</ul>
+						<ul class="medium col" style="margin-top:0">
+							<li>Best competing system, GPT-4o, <b>76.3%</b></li>
+						</ul>
+					</div>
+					<p class="cite" style="text-align:left">Sources. Liu et al. (2026), Sandoval Higuera et al. (2026)</p>
 					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>Agents that act in physical or rule-governed settings work under constraints.
-						   Those constraints often fix some parts of the output once the other parts are chosen.</p>
-						<p>The common agent design ignores this. The model is asked to emit the whole output.</p>
-						<p>The example we use throughout is block construction under gravity. Once you
-						   know where a block goes in the plane, its height is fixed. It sits on the
-						   highest block already in that column.</p>
-						<p>Prior benchmarks report that LLMs are unreliable at exactly this kind of
-						   coordinate tracking. So the model makes mistakes on a value it never had to
-						   guess.</p>
+						<p>Build What I Mean is a public agent benchmark scored on the AgentBeats
+						   competition platform, where we competed in 2026 (Liu et al., 2026).
+						   Each round, an agent reads a natural-language
+						   instruction and a starting grid, and must build the target structure. A
+						   correct build earns ten points, a wrong one loses ten, and a clarifying
+						   question costs five.</p>
+						<p>This is a real benchmark instruction, quoted verbatim. The agent has to
+						   recognize the T, work out that the longer base is the stem, extend the stem by
+						   two green blocks, and cap each arm with purple. New blocks are marked with a
+						   plus.</p>
+						<p>Every block rests on the floor or on the block below it, so gravity already
+						   fixes each height. Yet the usual agent design asks the language model to write down all three
+						   coordinates, and models make off-by-one height, duplicate, and stack-count
+						   errors on exactly this kind of tracking (Bang et al., 2023; Yamada et al., 2024).</p>
+						<p>This is not only about blocks. Any agent whose output is partly fixed by physics
+						   or by rules, from robot assembly to industrial control, may face the same
+						   problem.</p>
+						<p>The best competing system we found used GPT-4o, a frontier model, with careful
+						   prompting and questioning, and it reached 76.3 percent (Sandoval Higuera et
+						   al., 2026). That number comes from a single public run log, so treat it as a
+						   reference point, not a controlled comparison. It sets the bar.</p>
 					</aside>
 				</section>
 
-				<!-- 4. design questions -->
+				<!-- 3. the idea, fenced against the competition -->
 				<section>
-					<h3>Design Questions</h3>
-					<hr>
-					<ul class="mid" style="list-style:none">
-						<li><span class="tag">DQ1</span> Does removing deterministic output dimensions
-							improve reliability, and which components contribute most?</li>
-						<li><span class="tag">DQ2</span> Does a decomposed design reduce dependence on
-							frontier models and remain viable on edge hardware?</li>
-						<li><span class="tag">DQ3</span> Does the principle transfer to a structurally
-							different benchmark?</li>
-					</ul>
+					<h3>Don&rsquo;t Generate What You Can Compute</h3>
+					<div class="fence">
+						<div class="box">
+							<p class="boxhead">Typical approach</p>
+							<p>LLM writes \((x, y, z)\) and color</p>
+							<p>Errors met with a bigger model or better prompts</p>
+						</div>
+						<div class="box ours">
+							<p class="boxhead">Our approach</p>
+							<p>LLM writes \((x, z)\) and color</p>
+							<p>Code computes height \(y\) from gravity</p>
+						</div>
+					</div>
+					<p class="mid takeaway" style="margin-top:28px">Remove the dimension, and its whole
+						error class goes with it</p>
 					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>Three design questions organize the evaluation.</p>
-						<p>The first is about reliability, and about which pipeline components matter.</p>
-						<p>The second is about cost and deployment. If the model has less to do, can a
-						   smaller or local model do it.</p>
-						<p>The third is whether the idea holds outside the benchmark we built it on.</p>
-						<p>I will come back to these three labels when I show results.</p>
-						<p>If asked whether design questions are a design-science construct. The main
-						   frameworks do not define a separate design-question type. Gregor and Hevner (2013)
-						   place research questions or objectives in the introduction of their publication
-						   schema for design science, and that is where the paper states these three. In
-						   Wieringa's (2014) terms they are knowledge questions about the artifact in context,
-						   because each asks whether a claim holds and is answered with evidence. The design
-						   problem itself is stated by the principle two slides ahead, in aim, mechanism,
-						   context, and rationale form. The DQ1 to DQ3 labels are shorthand for this talk.
-						   The paper lists the questions as first, second, and third.</p>
+						<p>Here is the difference of our approach in one slide. The competition, like most agent
+						   designs, keeps the model responsible for every coordinate and tries to make it
+						   better at producing them. We take the height away from the model entirely.</p>
+						<p>Why that wins. If the model gets a height right with probability one minus
+						   epsilon, code that computes it exactly is better for any epsilon above zero.
+						   Errors also compound. As an illustration only, a two percent error per
+						   placement over thirty placements leaves about a 55 percent chance that every
+						   height is right.</p>
+						<p>An assumption, the code must be correct, which a closed-form
+						   gravity rule makes easy to test.</p>
+						<p><b>Do not generate what you can compute.</b></p>
 					</aside>
 				</section>
 
-				<!-- 5. design-science positioning -->
-				<section>
-					<h3>Design-Science Positioning</h3>
-					<hr>
-					<table class="medium" style="width:100%">
-						<tr>
-							<th style="width:28%">Element</th><th>This study</th>
-						</tr>
-						<tr>
-							<td><b>Contribution type</b></td>
-							<td><b>Improvement</b>. A better solution to a known problem, reliable LLM agents
-								<span class="cite">(Gregor &amp; Hevner, 2013)</span></td>
-						</tr>
-						<tr>
-							<td><b>Artifacts</b></td>
-							<td>A design principle, and a 2.5-D construction agent that instantiates it</td>
-						</tr>
-						<tr>
-							<td><b>Supporting constructs</b></td>
-							<td>Free and deterministic dimensions, a taxonomy of deterministic operations,
-								an ask-or-act decision rule</td>
-						</tr>
-						<tr>
-							<td><b>Evaluation</b></td>
-							<td><b>Artificial</b> and <b>summative</b>. Benchmark tasks rather than
-								deployed use <span class="cite">(Venable et al., 2016)</span></td>
-						</tr>
-						<tr>
-							<td><b>Outcome</b></td>
-							<td>Five design implications for reliable, cost-aware, deployable agents</td>
-						</tr>
-					</table>
-					<aside class="notes">
-						<p>Timing about 60 seconds.</p>
-						<p>Design science research produces artifact knowledge such as principles, methods,
-						   and constructs (Hevner et al., 2004).</p>
-						<p>In Gregor and Hevner's terms this is an improvement contribution. The problem,
-						   unreliable LLM agents, is well known. We restructure a class of agentic systems
-						   to remove one category of error, rather than invent a wholly new kind of artifact.</p>
-						<p>There are two artifacts. The abstract one is the design principle. The concrete
-						   one is the construction agent that instantiates it.</p>
-						<p>The evaluation is artificial and summative. Artificial because it uses benchmark
-						   tasks, not a deployed system with real users. Summative because the artifact was
-						   frozen and then assessed, rather than evaluated during development.</p>
-						<p>I want to be clear about that scope up front. It bounds what the results can claim.</p>
-					</aside>
-				</section>
-
-				<!-- 6. the design principle -->
+				<!-- 4. the design principle -->
 				<section>
 					<h3>The Design Principle</h3>
-					<hr>
-					<table class="mid" style="width:100%">
+					<table class="medium" style="width:100%">
 						<tr>
-							<td style="width:22%"><span class="tag">Aim</span></td>
-							<td>Reduce LLM errors on deterministic output dimensions</td>
+							<td style="width:27%"><span class="tag">Aim</span></td>
+							<td>Fewer errors on what the task already fixes</td>
 						</tr>
 						<tr>
 							<td><span class="tag">Mechanism</span></td>
-							<td>Offload those dimensions to a symbolic executor</td>
+							<td>Code computes those parts, not the LLM</td>
 						</tr>
 						<tr>
 							<td><span class="tag">Context</span></td>
-							<td>The task output has computable deterministic structure</td>
+							<td>A rule, like gravity, fixes part of the answer</td>
 						</tr>
 						<tr>
 							<td><span class="tag">Rationale</span></td>
-							<td>A correctly implemented executor is right on those dimensions
-								regardless of model capability</td>
-						</tr>
-					</table>
-					<p class="medium cite" style="text-align:left">Principle format after Gregor, Chandra Kruse, and Seidel (2020)</p>
-					<aside class="notes">
-						<p>Timing about 60 seconds.</p>
-						<p>Here is the principle in the aim, mechanism, context, rationale form used in the
-						   design-science literature.</p>
-						<p>The aim is fewer errors on output dimensions that are deterministic.</p>
-						<p>The mechanism is to take those dimensions away from the model and compute them in code.</p>
-						<p>The context is any task whose output has that computable structure.</p>
-						<p>The rationale is that code computing a closed-form rule is correct by construction,
-						   independent of which model sits upstream. The next two slides make that precise
-						   and state the assumptions.</p>
-					</aside>
-				</section>
-
-				<!-- 7. free and deterministic dimensions -->
-				<section>
-					<h3>Free and Deterministic Dimensions</h3>
-					<hr>
-					<p class="eq">\[ o = (v_{\mathrm{free}},\, v_{\mathrm{det}}), \qquad v_{\mathrm{det}} = f(s,\, v_{\mathrm{free}}) \]</p>
-					<ul class="mid">
-						<li><b>Free</b> dimensions need language understanding, disambiguation, or intent.
-							Here, position \((x, z)\) and color \(c\)</li>
-						<li><b>Deterministic</b> dimensions follow from task state \(s\) and the free
-							choices. Here, height \(y\)</li>
-						<li>The principle restricts the model's output schema to \(D_{\mathrm{free}}\) and
-							computes \(D_{\mathrm{det}}\) with \(f\)</li>
-					</ul>
-					<aside class="notes">
-						<p>Timing about 60 seconds.</p>
-						<p>Formally, split the agent's output into two parts.</p>
-						<p>The free part is the genuinely generative work. It cannot be computed from the
-						   state alone. You need to read the instruction.</p>
-						<p>The deterministic part is a function of the state and of the free part already
-						   chosen.</p>
-						<p>In construction, where and what color are free. How high is deterministic.</p>
-						<p>Applying the principle means the model's output format simply has no field for
-						   the deterministic part.</p>
-					</aside>
-				</section>
-
-				<!-- 8. rationale / dominance -->
-				<section>
-					<h3>Why the Executor Dominates</h3>
-					<hr>
-					<ul class="mid">
-						<li>LLM is right on a deterministic value with probability \(1-\varepsilon\),
-							\(\varepsilon &gt; 0\)</li>
-						<li>Executor is right with probability 1, given correct \(v_{\mathrm{free}}\)
-							and correct \(f\)</li>
-						<li>Over \(n\) independent decisions the LLM gets all right with \((1-\varepsilon)^n\)</li>
-						<li>Positive error correlation raises this, but it stays below 1</li>
-					</ul>
-					<p class="medium takeaway"><b>Assumptions.</b> (i) \(f\) is implemented correctly,
-						checkable by unit test. (ii) Generating \(v_{\mathrm{det}}\) jointly does not
-						improve \(v_{\mathrm{free}}\).</p>
-					<aside class="notes">
-						<p>Timing about 60 seconds.</p>
-						<p>The argument is short. If the model gets a deterministic value right with
-						   probability one minus epsilon, and epsilon is any positive number, code that
-						   computes the value exactly is strictly better on that dimension.</p>
-						<p>Errors also compound. With independent errors across n placements, the chance
-						   of a fully correct build is one minus epsilon to the n. As an illustration
-						   only, a two percent per-decision error over thirty decisions leaves about a
-						   55 percent chance that every height is right.</p>
-						<p>If errors are correlated, which is what you expect from a systematic
-						   misunderstanding, the all-correct probability is higher, but still below one.</p>
-						<p>Two assumptions carry this. The executor must be correct, which for a closed-form
-						   rule like column occupancy is easy to test. And removing the deterministic
-						   dimension must not hurt the free ones. That second assumption is open, and I
-						   list it as a limitation.</p>
-					</aside>
-				</section>
-
-				<!-- 9. applicability + taxonomy -->
-				<section>
-					<h3>Where It Applies</h3>
-					<hr>
-					<p class="mid" style="text-align:left">Applies when (a) some output dimensions are
-						functions of task state and the remaining output, and (b) that function is
-						computable by a finite algorithm.</p>
-					<table class="medium" style="width:100%">
-						<tr><th>Constraint category</th><th>Source</th><th>Examples</th></tr>
-						<tr>
-							<td><b>Domain-law</b></td><td>Laws of the domain</td>
-							<td>Gravity fixes height, terrain fixes altitude</td>
-						</tr>
-						<tr>
-							<td><b>Procedural-knowledge</b></td><td>Codified rules on observable inputs</td>
-							<td>Null handling by column dtype, bracket matching</td>
-						</tr>
-						<tr>
-							<td><b>Workflow-state</b></td><td>Protocols with a known-correct order</td>
-							<td>Fetch before checkout, build before test
-								<span class="cite">(Feldman, 1979)</span></td>
+							<td>Correct code gets them right every time</td>
 						</tr>
 					</table>
 					<aside class="notes">
-						<p>Timing about 60 seconds.</p>
-						<p>Two conditions make the principle applicable. Some dimensions must be fixed by
-						   the state and the rest of the output, and that mapping must be computable.</p>
-						<p>When both hold, the remaining question is engineering cost, whether writing f
-						   is worth the error it removes.</p>
-						<p>The taxonomy sorts deterministic operations by where the constraint comes from.</p>
-						<p>Domain laws, like gravity or terrain, apply to every task instance.</p>
-						<p>Procedural knowledge covers codified rules, such as how to treat a null boolean
-						   column in tabular data, or grammar rules in code.</p>
-						<p>Workflow state covers protocols whose order is known in advance. Build systems
-						   have computed such orders as a topological sort since make (Feldman, 1979),
-						   and workflow research catalogs these control-flow patterns (van der Aalst et al., 2003).</p>
-						<p>Existing neuro-symbolic taxonomies classify how neural and symbolic parts combine
-						   (Kautz, 2022; Sarker et al., 2021; van Harmelen &amp; ten Teije, 2019). Ours
-						   classifies by the source of the constraint. The two are complementary.</p>
+						<p>For a design-science audience, here is the slogan written as a design
+						   principle. What it aims for, how it works, when it applies, and why it
+						   works.</p>
+						<p>There are two artifacts, one abstract and the other concrete. The abstract one
+						   is the principle, and the slogan sums it up. Do not generate what you can
+						   compute. The concrete artifact is the construction agent that instantiates
+						   the principle.</p>
+						<p>We also sort the rules that can fix part of an answer into three kinds. Laws
+						   like gravity, fixed rules like bracket matching in code, and workflow steps
+						   like build before test.</p>
 					</aside>
 				</section>
 
-				<!-- 10. the BWIM task -->
+				<!-- 5. the symbol. 2.5-D decomposition -->
 				<section>
-					<h3>The BWIM Task</h3>
-					<hr>
+					<h3>No Height in the Plan</h3>
 					<div class="container">
-						<div class="col" style="border-right:1px solid #ccc; padding-right:12px">
-							<ul class="medium">
-								<li>Build What I Mean (UvA LTL, 2026), scored on AgentBeats
-									<span class="cite">(Liu et al., 2026)</span></li>
-								<li>Grid \(9 \times 5 \times 9\)</li>
-								<li>Instruction and start grid in, target grid out</li>
-								<li>One clarification question allowed</li>
-								<li>Score \(+10\) correct, \(-10\) incorrect, \(-5\) per question</li>
-							</ul>
+						<div class="col" style="flex:1.75">
+							<img src="./images/25d_decomposition.svg" style="width:100%; margin:0" alt="2-D plan resolved into a 3-D build">
 						</div>
-						<div class="col" style="flex:1.3">
-							<img src="./images/tshape_example.svg" style="width:100%" alt="T-shape benchmark round">
-							<p class="medium"><i>&ldquo;Keeping the T shape, extend the existing green
-							structure by adding two green blocks to the longer base. Then add one
-							purple block to each arm.&rdquo;</i></p>
+						<div class="col" style="flex:1; text-align:left; padding-left:20px">
+							<p class="medium" style="font-weight:bold; margin:0 0 10px 0">The LLM&rsquo;s plan</p>
+							<ol class="medium" style="margin-left:1.1em">
+								<li style="color:#a32020">Stack 3 red at (5, 6)</li>
+								<li style="color:#a32020">Place red at (6, 6)</li>
+								<li style="color:#a32020">Place red at (7, 6)</li>
+								<li style="color:#2030a0">Place blue at (7, 4)</li>
+							</ol>
 						</div>
 					</div>
+					<p class="medium">2.5-D. Like Connect Four, code drops each block to the lowest empty cell.</p>
 					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>The instantiation is evaluated on Build What I Mean, a public benchmark scored on
-						   the AgentBeats platform.</p>
-						<p>Each round the builder agent gets an instruction and a starting grid, and must
-						   produce the target grid. It may ask one question, at a cost of five points.</p>
-						<p>The example is a real round. The agent has to recognize the T shape, find its
-						   stem, extend the stem by two, and cap each arm with purple. New blocks are
-						   marked with a plus.</p>
-						<p>The questioner on the other side, called the architect, is itself an LLM agent.
-						   That matters later in the error analysis.</p>
+						<p>This is the picture to remember.</p>
+						<p>Who has played Connect Four? Raise a hand. Pause for the
+						   show of hands.</p>
+						<p>When I first sketched this approach, I thought of Connect Four. Players
+						   choose only a column along the top, and gravity decides how high the disc
+						   lands. A choice in one dimension fills a two dimensional grid.</p>
+						<p>We do the same thing one dimension up. The language model chooses cells on the
+						   two dimensional floor, on the left, and the order of its actions fills the
+						   three dimensional build. The plan, listed on the right, has no height
+						   anywhere.</p>
+						<p>The red stack becomes a column at heights zero, one, and two, and the blue
+						   block drops to the lowest empty cell. If a column is full, the executor
+						   rejects the action.</p>
+						<p>We call it 2.5-D after Marr's 2.5-D sketch (Marr, 1982).</p>
 					</aside>
 				</section>
 
-				<!-- 11. instantiation (+ vertical figure) -->
+				<!-- 6. three design questions, the roadmap into the results -->
 				<section>
-					<section>
-						<h3>Instantiating the Principle</h3>
-						<hr>
-						<p class="mid" style="text-align:left">Gravity makes height a function of column occupancy</p>
-						<p class="eq">\[ y^{*}(x, z, G) \;=\; \min\,\{\, y \in \{0,\ldots,4\} \;:\; (x,y,z) \notin \mathrm{dom}(G) \,\} \]</p>
-						<ul class="mid">
-							<li>The LLM emits action type, \((x, z)\), color, and count</li>
-							<li><b>No \(y\) in the plan format or in any prompt example</b></li>
-							<li>The executor computes \(y^{*}\) and rejects a full column</li>
-							<li>Named after Marr's 2.5-D sketch <span class="cite">(Marr, 1982)</span></li>
-						</ul>
-						<aside class="notes">
-							<p>Timing about 60 seconds.</p>
-							<p>In this grid a block can exist only on the floor or on top of another block.
-							   So the height of a new block is the lowest empty cell in its column. That is
-							   the equation.</p>
-							<p>Applying the principle, the model's plan carries the action type, the horizontal
-							   position, color, and count. There is no height field, and none of the worked
-							   examples in the prompt show one, so there is nothing to imitate.</p>
-							<p>The executor fills in the height. If the column is full, it rejects the action.</p>
-							<p>We call it 2.5-D after Marr's 2.5-D sketch. The plan is two dimensional and
-							   the third dimension is derived.</p>
-							<p>The next slide, down, shows the flow.</p>
-						</aside>
-					</section>
-
-					<section>
-						<h3>2.5-D Decomposition</h3>
-						<img src="./images/25d_decomposition.svg" height="520" alt="2-D plan resolved into 3-D build">
-						<aside class="notes">
-							<p>Timing about 30 seconds.</p>
-							<p>Top, the 2-D plan from the LLM, with x and z only.</p>
-							<p>Right, the plan as text. Stack three red at 5, 6, then place red blocks
-							   at 6, 6 and 7, 6, then blue at 7, 4.</p>
-							<p>Bottom, the executor's 3-D result. The stack becomes a column at heights
-							   zero, one, two. The blue block drops to the lowest empty cell.</p>
-						</aside>
-					</section>
-				</section>
-
-				<!-- 12. pipeline -->
-				<section>
-					<h3>The Agent Pipeline</h3>
-					<hr>
-					<div class="flow">
-						<div class="stage det">Parse</div><div class="arrow">&rarr;</div>
-						<div class="stage det">Analyze</div><div class="arrow">&rarr;</div>
-						<div class="stage llm"><b>Plan</b><br>LLM</div><div class="arrow">&rarr;</div>
-						<div class="stage det">Verify</div><div class="arrow">&rarr;</div>
-						<div class="stage det"><b>Execute</b><br>computes \(y\)</div><div class="arrow">&rarr;</div>
-						<div class="stage det">Format</div>
-					</div>
-					<ul class="medium">
-						<li>Analyzer names rows, stacks, L-shapes, and T-shapes in the start grid</li>
-						<li>Nine worked examples, none with \(y\) <span class="cite">(Wei et al., 2022)</span></li>
-						<li>Verifier makes four rule-based passes, like peephole optimization
-							<span class="cite">(McKeeman, 1965)</span></li>
-						<li>15 enrichment rules inject targeted corrections before the LLM call</li>
-						<li>Same-color skip-forward separates &ldquo;extend&rdquo; from &ldquo;stack&rdquo;</li>
+					<h3>Three Design Questions</h3>
+					<ul class="mid" style="list-style:none; margin-left:0">
+						<li style="margin-bottom:18px"><span class="tag">DQ1</span> Does removing the
+							computable dimension improve reliability?</li>
+						<li style="margin-bottom:18px"><span class="tag">DQ2</span> Can a smaller or
+							on-device model then compete?</li>
+						<li><span class="tag">DQ3</span> Does it transfer to another benchmark?</li>
 					</ul>
 					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>Six stages. Only the plan stage, in yellow, calls the language model. Everything
-						   in blue is deterministic code.</p>
-						<p>The analyzer turns raw coordinates into named shapes, so the model reasons about a
-						   T shape with its stem along z, not a list of cells.</p>
-						<p>The verifier rewrites known-bad plan patterns without a second LLM call, much like
-						   a compiler's peephole pass.</p>
-						<p>Enrichment scans the instruction for 15 phrase patterns that reliably cause
-						   errors, such as chain references and T-shape junctions, and adds a short
-						   correction with an example.</p>
-						<p>Skip-forward handles one recurring ambiguity. If an extend starts on a block of
-						   the same color, the executor steps forward instead of stacking.</p>
-						<p>Code, prompts, rules, and logs are public at tag v1.0.5.</p>
+						<p>Timing about 20 seconds.</p>
+						<p>Three questions organize the results, and I will number them as I go.
+						   Reliability first, then model size and the edge, then transfer.</p>
 					</aside>
 				</section>
 
-				<!-- 13. underspecification -->
+				<!-- 7. DQ1 ablation -->
 				<section>
-					<h3>Underspecification as a Decision</h3>
-					<hr>
-					<p class="eq">\[ \mathrm{EV}_{\mathrm{guess}}(p) = 20p - 10 \qquad \mathrm{EV}_{\mathrm{ask}} = 10 - 5 = 5 \qquad p^{*} = \tfrac{3}{4} \]</p>
-					<ul class="mid">
-						<li>Ask when the chance of a correct guess \(p &lt; 0.75\)</li>
-						<li>Color inference is about 80% on inferable cases, so <b>guess</b></li>
-						<li>Count inference is about 65%, so <b>ask</b></li>
-						<li>Questions name the color so the architect can find the stack</li>
-					</ul>
-					<p class="medium takeaway"><b>Assumption.</b> The architect, itself an LLM, answers correctly.</p>
-					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>Many instructions omit a color or a count. The scoring makes this a clean
-						   decision problem.</p>
-						<p>Guessing with success probability p is worth 20 p minus 10. Asking costs five and
-						   then, if the answer is right, earns ten, for a net of five.</p>
-						<p>They are equal at p equals three quarters. Below that, ask.</p>
-						<p>Our color inference is about 80 percent on cases where color can be inferred,
-						   so we guess. Count inference is about 65 percent, so we ask.</p>
-						<p>The threshold rests on the architect answering correctly. It is an LLM too, and
-						   it sees only the target coordinates. Naming the color in the question lets it
-						   count blocks of that color. As we will see, this assumption is where most
-						   remaining errors come from.</p>
-					</aside>
-				</section>
-
-				<!-- 14. evaluation design -->
-				<section>
-					<h3>Evaluation Design</h3>
-					<hr>
+					<h3>DQ1. Component Ablation</h3>
 					<table class="medium" style="width:100%">
-						<tr><th>DQ</th><th>Condition</th><th class="num">Runs</th></tr>
-						<tr><td>DQ1</td><td>BWIM, 160 rounds, GPT-4o-mini, full system</td><td class="num">12</td></tr>
-						<tr><td>DQ1</td><td>Ablation, remove one component at a time</td><td class="num">7 each</td></tr>
-						<tr><td>DQ2</td><td>GPT-4o on the same frozen pipeline</td><td class="num">6</td></tr>
-						<tr><td>DQ2</td><td>GPT-4o generating coordinates directly</td><td class="num">8</td></tr>
-						<tr><td>DQ2</td><td>Nemotron-3-Super-120B on Jetson Thor AGX</td><td class="num">6</td></tr>
-						<tr><td>DQ3</td><td>IGLU, 500 tasks, decomposition only, temp 0</td><td class="num">1</td></tr>
+						<tr>
+							<th>Configuration</th><th class="num">Accuracy</th><th class="num">\(\Delta\)</th>
+						</tr>
+						<tr><td>Full system</td><td class="num">94.6%</td><td class="num">&ndash;</td></tr>
+						<tr class="hilite"><td>&minus; 2.5-D decomposition</td><td class="num">65.9%</td><td class="num">&minus;28.7 pp</td></tr>
+						<tr><td>&minus; Clarifying questions</td><td class="num">76.7%</td><td class="num">&minus;17.9 pp</td></tr>
+						<tr><td>&minus; Prompt enrichment</td><td class="num">83.3%</td><td class="num">&minus;11.3 pp</td></tr>
+						<tr><td>&minus; Skip-forward rule</td><td class="num">90.7%</td><td class="num">&minus;3.9 pp</td></tr>
+						<tr><td>&minus; Plan verifier</td><td class="num">94.0%</td><td class="num">n.s.</td></tr>
 					</table>
-					<p class="medium">One frozen commit. Welch \(t\)-tests. Holm-Bonferroni at
-						\(\alpha = 0.05\). Error attribution over all 1,920 GPT-4o-mini rounds.</p>
+					<p class="medium">GPT-4o-mini, 7 runs per condition, 160 rounds per run</p>
 					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>Each design question maps to controlled conditions.</p>
-						<p>For DQ1, twelve full-system runs of the 160-round benchmark, and an ablation that
-						   removes one component at a time, seven runs each.</p>
-						<p>For DQ2, GPT-4o on the identical pipeline, GPT-4o generating coordinates
-						   directly, and an open-weight model running locally on a Jetson Thor.</p>
-						<p>For DQ3, 500 gravity-compatible IGLU tasks with only the decomposition
-						   transferred. No enrichment, no verifier, no questions.</p>
-						<p>Every primary run uses one frozen commit, so run-to-run variance reflects model
-						   sampling, not development changes.</p>
-						<p>All ablation effects except the plan verifier survive Holm-Bonferroni correction.</p>
-						<p>One caveat that I will repeat. All prompt engineering was done against
-						   GPT-4o-mini, for cost reasons. GPT-4o is untuned.</p>
+						<p>First question, reliability. We removed one component at a time, seven runs
+						   each.</p>
+						<p>Removing the 2.5-D decomposition costs 28.7 points, from 94.6 to 65.9 percent.
+						   That is the largest effect by a wide margin, and every effect except the plan
+						   verifier is statistically significant.</p>
+						<p>Clarifying questions are second at 17.9 points. Prompt enrichment, fifteen
+						   rules that add a targeted correction when an error-prone phrase appears, is
+						   11.3. The skip-forward rule, which separates extend from stack, is 3.9.</p>
+						<p>The plan verifier shows no significant effect, 0.6 points with p of 0.36. Our
+						   reading is that enrichment prevents most of the errors it would catch, but we
+						   claim no measured benefit for it.</p>
+						<p>If asked about the statistics, each comparison is a Welch t test. The four
+						   significant effects each have p below 0.0001, and they stay significant after
+						   Holm-Bonferroni correction for testing several components at once.</p>
+						<p>If asked whether you could let the model write 3-D and fix the heights
+						   afterward. Reapplying the height rule to the 3-D outputs recovers 19.2 points
+						   but leaves a 9.5 point residual. That reanalysis is in the backup slides.</p>
 					</aside>
 				</section>
 
-				<!-- 15. DQ1 ablation (+ reanalysis vertical) -->
+				<!-- 8. DQ2 model, cost, and the competition -->
 				<section>
-					<section>
-						<h3>DQ1. Component Ablation</h3>
-						<hr>
-						<table class="mid" style="width:100%">
-							<tr>
-								<th>Configuration</th><th class="num">Mean</th><th class="num">\(\Delta\)</th>
-								<th class="num">\(p\)</th>
-							</tr>
-							<tr><td>Full system</td><td class="num">94.6%</td><td class="num">&ndash;</td><td class="num">&ndash;</td></tr>
-							<tr class="hilite"><td>&minus; 2.5-D decomposition</td><td class="num">65.9%</td><td class="num">&minus;28.7 pp</td><td class="num">&lt;0.0001</td></tr>
-							<tr><td>&minus; Underspec. questions</td><td class="num">76.7%</td><td class="num">&minus;17.9 pp</td><td class="num">&lt;0.0001</td></tr>
-							<tr><td>&minus; Enrichment</td><td class="num">83.3%</td><td class="num">&minus;11.3 pp</td><td class="num">&lt;0.0001</td></tr>
-							<tr><td>&minus; Skip-forward</td><td class="num">90.7%</td><td class="num">&minus;3.9 pp</td><td class="num">&lt;0.0001</td></tr>
-							<tr><td>&minus; Plan verifier</td><td class="num">94.0%</td><td class="num">&minus;0.6 pp</td><td class="num">0.36</td></tr>
-						</table>
-						<p class="medium">\(n = 7\) per condition, GPT-4o-mini. Decomposition is the largest contributor.</p>
-						<aside class="notes">
-							<p>Timing about 75 seconds.</p>
-							<p>This answers DQ1.</p>
-							<p>Removing the 2.5-D decomposition costs 28.7 points, from 94.6 to 65.9. That
-							   is the largest effect by a wide margin.</p>
-							<p>Underspecification questions are second at 17.9, consistent with the threshold
-							   analysis. Enrichment is 11.3. Skip-forward is 3.9.</p>
-							<p>The plan verifier shows no significant effect, 0.6 points with p of 0.36.
-							   Our reading is that enrichment prevents most of the errors the verifier
-							   would catch, but we cannot claim a measured benefit for it.</p>
-							<p>Down one slide is a reanalysis that asks how much of the 28.7 is just the
-							   height arithmetic.</p>
-						</aside>
-					</section>
-
-					<section>
-						<h3>Is It Only Height Arithmetic?</h3>
-						<hr>
-						<ul class="mid">
-							<li>Reapply the height rule to the 3-D ablation outputs</li>
-							<li>Recovers <b>19.2 pp</b>, to about 85%</li>
-							<li>A <b>9.5 pp</b> residual remains below the full system</li>
-							<li>Post-hoc correction repairs some of the loss, not all</li>
-						</ul>
-						<p class="medium takeaway">Removing the dimension from the schema appears to carry
-							value of its own. The residual may also reflect that the 3-D condition reused
-							examples written for the 2-D format.</p>
-						<aside class="notes">
-							<p>Timing about 45 seconds. Optional if time is short.</p>
-							<p>A natural question is whether you could let the model emit 3-D and just fix
-							   the heights afterward.</p>
-							<p>We took the existing ablation outputs and reapplied the deterministic height
-							   rule. That recovers 19.2 points, to about 85 percent.</p>
-							<p>The other 9.5 points do not come back. So taking the dimension out of the
-							   schema seems to help beyond fixing the arithmetic.</p>
-							<p>I hedge that. The 3-D condition reused examples written for the 2-D format,
-							   which may account for part of the residual.</p>
-						</aside>
-					</section>
-				</section>
-
-				<!-- 16. DQ2 model comparison (+ edge vertical) -->
-				<section>
-					<section>
-						<h3>DQ2. Model and Cost</h3>
-						<hr>
-						<table class="mid" style="width:100%">
-							<tr><th>Model</th><th class="num">\(n\)</th><th class="num">Acc.</th><th class="num">Score</th><th class="num">F1</th></tr>
-							<tr class="hilite"><td>GPT-4o-mini</td><td class="num">12</td><td class="num">94.6%</td><td class="num">+947</td><td class="num">.987</td></tr>
-							<tr><td>GPT-4o</td><td class="num">6</td><td class="num">90.3%</td><td class="num">+810</td><td class="num">.975</td></tr>
-							<tr><td>GPT-4o, direct coordinates</td><td class="num">8</td><td class="num">79.4%</td><td class="num">&ndash;</td><td class="num">&ndash;</td></tr>
-							<tr><td>Nemotron-3, on device</td><td class="num">6</td><td class="num">96.0%</td><td class="num">+993</td><td class="num">.987</td></tr>
-						</table>
-						<ul class="medium">
-							<li>4o-mini over 4o by 4.3 pp, 95% CI [3.6, 4.9], \(p &lt; 0.0001\)</li>
-							<li>USD 0.07 versus 1.10 per 160-round run, about \(16\times\)</li>
-							<li>Caveat. Prompts were tuned on 4o-mini, so 4o may be understated</li>
-						</ul>
-						<aside class="notes">
-							<p>Timing about 75 seconds.</p>
-							<p>DQ2. Same frozen pipeline, only the model changes.</p>
-							<p>GPT-4o-mini beats GPT-4o by 4.3 points. That is the opposite of what model
-							   scaling alone would predict.</p>
-							<p>The caveat is important. We tuned every prompt and rule on 4o-mini because it is
-							   about sixteen times cheaper. GPT-4o ran untuned, so its number may be low.</p>
-							<p>Two rows help bound that. Untuned GPT-4o on our pipeline reaches 90.3, well
-							   above the best competing system's 76.3 with the same base model
-							   (Sandoval Higuera et al., 2026). And GPT-4o generating coordinates directly
-							   reaches 79.4, 15.2 points below the small model with the decomposition.</p>
-							<p>On cost, a full run is about seven cents against a dollar ten. Per successful
-							   build, about sixteen times more successful builds per unit cost (L. Chen et al., 2023).</p>
-							<p>The Nemotron row runs entirely on an edge device. Down one slide.</p>
-						</aside>
-					</section>
-
-					<section>
-						<h3>DQ2. Edge Deployment</h3>
-						<hr>
-						<table class="mid" style="width:100%">
-							<tr><th>Configuration</th><th class="num">Median</th><th class="num">Mean</th><th class="num">P95</th><th class="num">Acc.</th></tr>
-							<tr><td>Full reasoning</td><td class="num">48.2 s</td><td class="num">59.0 s</td><td class="num">122.9 s</td><td class="num">96.0%</td></tr>
-							<tr class="hilite"><td>Low-effort + cache</td><td class="num">17.1 s</td><td class="num">19.7 s</td><td class="num">37.0 s</td><td class="num">95.6%</td></tr>
-						</table>
-						<ul class="medium">
-							<li>Nemotron-3-Super-120B-A12B, NVFP4, vLLM, Jetson Thor AGX</li>
-							<li>Prompt grew from 9 to 13 examples, past the 8,320-token Mamba-2 page,
-								for about 85% cache hits</li>
-							<li><b>3.0\(\times\)</b> lower mean latency for 0.4 pp accuracy</li>
-							<li>About 4.2 kJ to 1.5 kJ per request, 71 W and 75 W board draw</li>
-						</ul>
-						<aside class="notes">
-							<p>Timing about 60 seconds. Optional if time is short.</p>
-							<p>The same pipeline runs on a Jetson Thor developer kit with an open-weight
-							   120-billion-parameter mixture-of-experts model, 12 billion active, and no
-							   network. With full reasoning it reaches 96.0 percent, slightly above the
-							   cloud result. That advantage may reflect its explicit reasoning mode.</p>
-							<p>Latency is the cost. A mean near a minute per request with full reasoning.</p>
-							<p>A follow-on run used low-effort reasoning and a larger prompt. Growing from
-							   nine to thirteen examples pushed the prompt past the model's 8,320-token
-							   Mamba-2 page size, so prefix caching started to hit, about 85 percent of the time.</p>
-							<p>Mean latency fell threefold, at a cost of 0.4 points. Energy per request fell
-							   from about 4.2 to 1.5 kilojoules.</p>
-							<p>The low-effort setting, the longer prompt, and the cache act together here.
-							   Separating them would need a factorial design.</p>
-						</aside>
-					</section>
-				</section>
-
-				<!-- 17. DQ3 IGLU transfer -->
-				<section>
-					<h3>DQ3. IGLU Transfer</h3>
-					<hr>
-					<ul class="mid">
-						<li>Independent benchmark, \(11 \times 9 \times 11\) grid, different instructions
-							<span class="cite">(Kiseleva et al., 2022)</span></li>
-						<li>500 gravity-compatible tasks, GPT-4o-mini, decomposition only</li>
-						<li>Block F1 <b>0.723 &rarr; 0.798</b>, paired \(t(499) = 5.76\),
-							\(p &lt; 10^{-8}\), \(d = 0.26\)</li>
-						<li>Additive-only set, F1 0.776 &rarr; 0.820, \(p &lt; 0.001\)</li>
-					</ul>
-					<p class="medium takeaway">A modest effect, as expected with only the decomposition
-						transferred. Tasks with floating blocks were excluded, since gravity does not fix
-						their height.</p>
+					<h3>DQ2. Smaller Model, Higher Accuracy</h3>
+					<table class="medium" style="width:100%">
+						<tr><th>System</th><th>Model</th><th class="num">Accuracy</th><th class="num">USD per run</th></tr>
+						<tr class="hilite"><td>Ours</td><td>GPT-4o-mini</td><td class="num">94.6%</td><td class="num">0.07</td></tr>
+						<tr><td>Ours</td><td>GPT-4o</td><td class="num">90.3%</td><td class="num">1.10</td></tr>
+						<tr><td>Ours, direct 3-D</td><td>GPT-4o</td><td class="num">79.4%</td><td class="num">&ndash;</td></tr>
+						<tr><td>Best competing system</td><td>GPT-4o</td><td class="num">76.3%</td><td class="num">&ndash;</td></tr>
+					</table>
+					<p class="medium">Mini over GPT-4o by 4.3 pp, \(p &lt; 0.0001\).
+						Prompts were tuned on mini only.</p>
+					<p class="slogan" style="margin:18px 0 0 0">Don&rsquo;t generate what you can compute.</p>
 					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>DQ3. We took only the decomposition, no enrichment, verifier, or questions, to
-						   IGLU, a separate collaborative building dataset with a larger grid.</p>
-						<p>Block F1 rose from 0.723 to 0.798 on 500 tasks. The 95 percent confidence
-						   interval on the gain is 0.050 to 0.101.</p>
-						<p>It holds on a second set of 500 additive-only tasks as well.</p>
-						<p>The effect size is modest, d of 0.26. That is what we expected, since none of the
+						<p>Second question about model size. We used the same frozen pipeline, only the model changes.</p>
+						<p>GPT-4o-mini beats GPT-4o by 4.3 points.</p>
+						<p>One caveat. We tuned every prompt and rule on 4o-mini because it is
+						   about sixteen times cheaper, so GPT-4o ran untuned and its number may be low.</p>
+						<p>Now read the table against the competition. GPT-4o asked for full 3-D
+						   coordinates, in our own controlled ablation, reaches 79.4 percent over eight
+						   runs. That is in the same range as the best competing system's 76.3 with the same
+						   model. Give GPT-4o our pipeline and it reaches 90.3. Give the small model the
+						   pipeline and it reaches 94.6.</p>
+						<p>On cost, a full run is about seven cents against a dollar ten, roughly sixteen
+						   times more successful builds per unit cost (L. Chen et al., 2023).</p>
+						<p>The architecture mattered more than the model.</p>
+					</aside>
+				</section>
+
+				<!-- 9. DQ2 edge. skip for a 10-minute slot -->
+				<section>
+					<h3>DQ2. On the Edge</h3>
+					<table class="medium" style="width:100%">
+						<tr><th>Setting</th><th class="num">Accuracy</th><th class="num">Mean latency</th></tr>
+						<tr><td>Full reasoning</td><td class="num">96.0%</td><td class="num">59.0 s</td></tr>
+						<tr class="hilite"><td>Low effort + prefix cache</td><td class="num">95.6%</td><td class="num">19.7 s</td></tr>
+					</table>
+					<ul class="medium">
+						<li>Open-weight Nemotron-3-Super-120B on a Jetson Thor AGX, no network</li>
+						<li><b>3.0\(\times\)</b> lower latency for 0.4 pp accuracy</li>
+					</ul>
+					<aside class="notes">
+						<p>Still the second question, now on device. The same pipeline runs on a Jetson
+						   Thor developer kit with an open-weight 120-billion-parameter mixture-of-experts
+						   model. With full
+						   reasoning it reaches 96.0 percent, slightly above the cloud result, which may
+						   reflect its explicit reasoning mode.</p>
+						<p>Latency is the cost, a mean near a minute per request.</p>
+						<p>A follow-on run used low-effort reasoning and a longer prompt to take advantage of prefix caching.</p>
+						<p>Mean latency fell threefold for 0.4 points.</p>
+					</aside>
+				</section>
+
+				<!-- 10. DQ3 IGLU transfer -->
+				<section class="has-footnote">
+					<div class="body">
+						<h3>DQ3. Transfer to IGLU</h3>
+						<p class="medium" style="margin-bottom:0">Block F1, 500 gravity-compatible tasks</p>
+						<p class="bignum" style="margin-top:8px">0.723 &rarr; 0.798</p>
+						<ul class="medium">
+							<li>Independent benchmark, decomposition only</li>
+							<li>Paired \(t(499) = 5.76\), \(p &lt; 10^{-8}\), \(d = 0.26\)</li>
+						</ul>
+					</div>
+					<p class="footnote"><a href="https://github.com/microsoft/iglu-datasets">IGLU dataset</a>, Kiseleva et al. (2022)</p>
+					<aside class="notes">
+						<p>Third question, transfer. We took only the decomposition, with no enrichment,
+						   verifier, or questions, to IGLU, a separate collaborative building dataset with
+						   a larger grid and different instructions.</p>
+						<p>Block F1 rose from 0.723 to 0.798 on 500 tasks. The
+						   gain is 0.075, or about 7.5 points out of 100.</p>
+						<p>We ran the same 500 tasks with and without the decomposition, so we used a
+						   paired t test on the per-task differences.</p>
+						<p>The p value says the gain is unlikely to be chance. The effect size, d of 0.26,
+						   says how large it is, and that is small. As expected, since none of the
 						   BWIM-specific machinery came along.</p>
-						<p>One boundary condition showed up here. Some IGLU targets have floating blocks,
-						   which gravity does not explain. We used only gravity-compatible tasks. Knowing
+						<p>One limitation showed up here. Some IGLU targets have floating blocks, which
+						   gravity does not explain, so we used only gravity-compatible tasks. Knowing
 						   when a constraint fails to hold is itself a reasoning task.</p>
 					</aside>
 				</section>
 
-				<!-- 18. error attribution -->
-				<section>
-					<h3>Where the Remaining Errors Come From</h3>
-					<hr>
-					<ul class="mid">
-						<li>104 of 1,920 GPT-4o-mini rounds incorrect, 5.4%</li>
-						<li><b>57 (54.8%) originate in the architect</b>, an upstream LLM
-							<ul class="medium">
-								<li>55 wrong color in an answer, 2 wrong count</li>
-							</ul>
-						</li>
-						<li>47 are builder errors, 25 spatial and 22 color-position</li>
-						<li>Builder-only accuracy <b>97.6%</b> (1,873 of 1,920)</li>
-					</ul>
-					<p class="medium takeaway">Raw accuracy understates the builder by 3.0 pp, a share
-						the builder cannot detect or verify on its own.</p>
-					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>We classified every failure across all 1,920 rounds.</p>
-						<p>More than half come from the architect, the other LLM in the loop. Almost all of
-						   those are a wrong color in answer to our clarification question.</p>
-						<p>The builder cannot see that. It asked, got an answer, and acted on it.</p>
-						<p>Counting only builder-origin failures, the builder reaches 97.6 percent. So the
-						   honest framing of 94.6 is about three points of upstream dependency, not five
-						   points of builder error.</p>
-						<p>This is also the assumption behind the ask threshold, that the architect answers
-						   correctly, showing up as measured error.</p>
-					</aside>
-				</section>
-
-				<!-- 19. design implications -->
+				<!-- 11. design implications -->
 				<section>
 					<h3>Design Implications</h3>
-					<hr>
-					<table class="medium" style="width:100%">
-						<tr><th style="width:4%"></th><th>Implication</th><th style="width:36%">Evidence</th></tr>
-						<tr>
-							<td><b>1</b></td>
-							<td>Find deterministic dimensions, classify them, and compute them outside the LLM</td>
-							<td>&minus;28.7 pp without decomposition, IGLU transfer</td>
-						</tr>
-						<tr>
-							<td><b>2</b></td>
-							<td>Give the LLM language and planning, give code arithmetic and constraints</td>
-							<td>4o-mini 94.6% versus 4o direct 79.4%, edge 96.0%</td>
-						</tr>
-						<tr>
-							<td><b>3</b></td>
-							<td>Evaluate cost per unit of reliability, not accuracy alone</td>
-							<td>USD 0.07 at 94.6% versus 1.10 at 90.3%</td>
-						</tr>
-						<tr>
-							<td><b>4</b></td>
-							<td>Derive the ask-or-act threshold from the scoring function</td>
-							<td>\(p^{*} = 0.75\), &minus;17.9 pp without questions</td>
-						</tr>
-						<tr>
-							<td><b>5</b></td>
-							<td>Attribute failures to each LLM component separately</td>
-							<td>54.8% of failures from the architect</td>
-						</tr>
-					</table>
+					<ol class="medium">
+						<li>Find computable dimensions and compute them outside the LLM</li>
+						<li>Give the LLM language, give code arithmetic and constraints</li>
+						<li>Compare designs on cost per unit of reliability</li>
+						<li>Derive when to ask from the scoring function</li>
+						<li>Attribute failures to each LLM in the loop</li>
+					</ol>
 					<aside class="notes">
-						<p>Timing about 75 seconds.</p>
-						<p>These are the design knowledge outputs, each tied to the evidence behind it.</p>
-						<p>One. Look for output dimensions that are functions of task state, place them in
-						   the taxonomy, and take them out of the model's schema. Removing a dimension
-						   removes its error class, which is different in kind from prompt tuning or a
-						   bigger model.</p>
-						<p>Two. Decompose by competency. Once the deterministic parts are gone, a smaller
-						   model that handles the free parts well can match a larger one that must do
-						   both.</p>
-						<p>Three. Compare designs on cost per unit of reliability.</p>
-						<p>Four. When the agent can ask, derive when to ask from the actual costs. The
-						   0.75 is specific to this scoring and has to be rederived elsewhere.</p>
-						<p>Five. In multi-agent systems, attribute failures per component. Raw accuracy
-						   mixes them together.</p>
+						<p>These are the design knowledge outputs.</p>
+						<p>First. Look for output dimensions that are functions of task state and take them
+						   out of the model's responsibility. Removing a dimension removes its error class.</p>
+						<p>Second. Decompose by competency. Keep language handling the model's responsibility and
+						   computation a code responsibility.</p>
+						<p>Third. Compare designs on cost per unit of reliability, seven cents at 94.6 percent
+						   against a dollar ten at 90.3 percent.</p>
+						<p>Fourth. When the agent can ask, derive when to ask from the actual costs. Under
+						   BWIM scoring the agent should ask when its chance of a correct guess is below
+						   0.75. That threshold has to be rederived for other scoring.</p>
+						<p>Fifth. In multi-agent systems, attribute failures per component. Across 1,920
+						   rounds, 54.8 percent of the remaining failures came from the other LLM, the
+						   architect that answers our questions.</p>
 					</aside>
 				</section>
 
-				<!-- 20. limitations -->
+				<!-- 12. boundaries -->
 				<section>
-					<h3>Limitations and Boundary Conditions</h3>
-					<hr>
+					<h3>Boundaries</h3>
 					<ul class="mid">
-						<li>Full pipeline validated on one benchmark, decomposition on two</li>
-						<li>Needs a constraint, like gravity, that makes a dimension computable</li>
-						<li>Prompts and 15 rules were built on GPT-4o-mini, so architecture and tuning
-							are not separated for GPT-4o</li>
-						<li>Dominance assumes joint generation does not help the free dimensions, an
-							open question</li>
-						<li>Gains should narrow as base models err less on a computable dimension</li>
+						<li>Full system tested on one benchmark</li>
+						<li>Works only where a rule fixes part of the answer</li>
+						<li>Prompts tuned on the small model only</li>
+						<li>Helps less as models improve</li>
 					</ul>
 					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>The evaluation is artificial and bounded. One primary benchmark with a full
-						   ablation, and one transfer benchmark for the decomposition alone.</p>
-						<p>The principle needs a constraint that fixes a dimension. Free-form 3-D placement
-						   or rotations would need a different decomposition.</p>
-						<p>The model comparison cannot separate architecture from prompt optimization,
-						   because only 4o-mini was tuned.</p>
-						<p>The dominance argument assumes that generating the deterministic dimension
-						   jointly does not improve the free ones. We do not know of evidence either way.</p>
-						<p>And the boundary moves with capability. As models make fewer errors on a
-						   computable dimension, the gain from offloading it narrows. The value is largest
-						   for smaller and cheaper models.</p>
+						<p>Four limits, so you know how far to trust these results.</p>
+						<p>First, we tested the full system on one benchmark. On the second one, IGLU, we
+						   tested only the 2.5-D idea. Both are benchmarks, not real-world tasks.</p>
+						<p>Second, the idea works only when a rule, like gravity, fixes part of the
+						   answer. If nothing fixes it, there is nothing to compute.</p>
+						<p>Third, we tuned our prompts on the small model only. So part of why the small
+						   model won may be that tuning, not the design alone.</p>
+						<p>Fourth, as models get better, computing part of the answer for them helps
+						   less. The gain is largest for smaller and cheaper models.</p>
 					</aside>
 				</section>
 
-				<!-- 21. conclusion -->
+				<!-- 13. contributions. final slide, stays up for Q&A -->
 				<section>
-					<h2>Conclusion</h2>
-					<ul class="mid">
-						<li>Deterministic-dimension reduction removes computable dimensions from the
-							LLM and computes them symbolically</li>
-						<li>On this constrained task, decomposition improved reliability more than
-							model scaling</li>
-						<li>It carried over to edge hardware and to IGLU</li>
+					<h3>Contributions</h3>
+					<ul class="medium">
+						<li>A design principle, a taxonomy, and a 2.5-D agent</li>
+						<li><span class="tag">DQ1</span> &minus;28.7 pp without the decomposition</li>
+						<li><span class="tag">DQ2</span> GPT-4o-mini tops GPT-4o and the best competing
+							system, and the pipeline runs on device</li>
+						<li><span class="tag">DQ3</span> Transfer to IGLU, F1 0.723 &rarr; 0.798</li>
+						<li>Five design implications</li>
 					</ul>
-					<p class="mid takeaway"><b>The primary design lever is not model selection but
-						responsibility boundary placement.</b></p>
-					<p class="medium">
-						Paper <a href="https://paul.whitten.dev/Whitten_hicss60_submission.pdf">paul.whitten.dev/Whitten_hicss60_submission.pdf</a><br>
-						Code <a href="https://github.com/paulwhitten/AgentWhetters-bwim">github.com/paulwhitten/AgentWhetters-bwim</a> (tag v1.0.5)
+					<p class="slogan" style="margin:20px 0 12px 0">Don&rsquo;t generate what you can compute.</p>
+					<!-- TODO add the official HICSS-60 proceedings link for the paper once it is published -->
+					<p class="medium" style="margin:0">
+						<a href="https://github.com/paulwhitten/AgentWhetters-bwim">github.com/paulwhitten/AgentWhetters-bwim</a>
 					</p>
 					<aside class="notes">
-						<p>Timing about 45 seconds.</p>
-						<p>To close. The principle is simple. Find the output dimensions that the task
-						   already determines, take them away from the model, and compute them.</p>
-						<p>In our construction study that one change mattered more than which model we
-						   used, and a small model with the decomposition beat a frontier model asked to
-						   generate coordinates directly.</p>
+						<p>Timing about 60 seconds. Leave this slide up during questions.</p>
+						<p>These are the contributions, and they mirror the talk. The principle, its
+						   taxonomy, and the agent that instantiates it. Then one answer for each design
+						   question. Removing the decomposition costs 28.7 points. A small model beats a
+						   frontier model and the best competing system, and the pipeline also runs on
+						   device. And the decomposition alone transfers to IGLU. Finally, five design
+						   implications you can take to other agents.</p>
 						<p>We conjecture that the same holds for terrain-following navigation, robotic
-						   assembly, and code generation under structural constraints. Related work on
+						   assembly, and code generation under structural constraints, and related work on
 						   deterministic anchoring for code agents points the same way (Lin et al., 2026).
 						   We do not claim it beyond what our two benchmarks show.</p>
-						<p>The takeaway for designers is the last line. Decide where the responsibility
-						   boundary sits before deciding which model to buy.</p>
-						<p>The paper and all code are at these links. Thank you. I am happy to take questions.</p>
-					</aside>
-				</section>
-
-				<!-- 22. references -->
-				<section>
-					<h3>References</h3>
-					<div class="refs" style="column-count:2; column-gap:28px; font-size:16px; margin-top:34px">
-						<p>Bang, Y., et al. (2023). A multitask, multilingual, multimodal evaluation of ChatGPT on reasoning, hallucination, and interactivity. <i>IJCNLP-AACL 2023</i>, 675&ndash;718.</p>
-						<p>Chen, L., Zaharia, M., &amp; Zou, J. (2023). FrugalGPT. arXiv:2305.05176.</p>
-						<p>Feldman, S. I. (1979). Make &mdash; a program for maintaining computer programs. <i>Software: Practice and Experience, 9</i>(4), 255&ndash;265.</p>
-						<p>Gregor, S., Chandra Kruse, L., &amp; Seidel, S. (2020). Research perspectives: The anatomy of a design principle. <i>Journal of the Association for Information Systems, 21</i>(6), 1622&ndash;1652.</p>
-						<p>Gregor, S., &amp; Hevner, A. R. (2013). Positioning and presenting design science research for maximum impact. <i>MIS Quarterly, 37</i>(2), 337&ndash;355.</p>
-						<p>Hevner, A. R., March, S. T., Park, J., &amp; Ram, S. (2004). Design science in information systems research. <i>MIS Quarterly, 28</i>(1), 75&ndash;105.</p>
-						<p>Kiseleva, J., et al. (2022). Interactive grounded language understanding in a collaborative environment: IGLU 2021. <i>PMLR, 176</i>, 146&ndash;161.</p>
-						<p>Liu, X., et al. (2026). AgentBeats. arXiv:2606.13608.</p>
-						<p>Marr, D. (1982). <i>Vision</i>. W. H. Freeman.</p>
-						<p>McKeeman, W. M. (1965). Peephole optimization. <i>Communications of the ACM, 8</i>(7), 443&ndash;444.</p>
-						<p>UvA LTL. (2026). Build what I mean. github.com/ltl-uva/build_what_i_mean</p>
-						<p>Venable, J., Pries-Heje, J., &amp; Baskerville, R. (2016). FEDS: A framework for evaluation in design science research. <i>European Journal of Information Systems, 25</i>(1), 77&ndash;89.</p>
-						<p>Wei, J., et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. <i>NeurIPS, 35</i>, 24824&ndash;24837.</p>
-						<p>Whitten, P., Baddam, S. C. R., &amp; Chen, L.-J. (2027). Deterministic-dimension reduction for reliable LLM agents. <i>HICSS-60</i>.</p>
-						<p>Whitten, P., Chen, L.-J., &amp; Baddam, S. (2026). 2.5-D decomposition for LLM-based spatial construction. <i>NAECON 2026</i>, 114&ndash;119.</p>
-						<p>Wieringa, R. J. (2014). <i>Design science methodology for information systems and software engineering</i>. Springer.</p>
-						<p>Yamada, Y., et al. (2024). Evaluating spatial understanding of large language models. <i>TMLR</i>.</p>
-					</div>
-					<aside class="notes">
-						<p>Leave up during questions if no backup slide is needed.</p>
-						<p>Other works cited in speaker notes and backup slides are listed in the paper.</p>
+						<p>Cue, close the loop. In Connect Four, nobody asks the player how high the disc
+						   will land. Now nobody asks our agent how high a block will land either.</p>
+						<p>I promised three things. First, the most effective way to make our agent
+						   reliable was to stop asking the model for one number, the height. Second,
+						   because of that, a small model beat a frontier model. Third, a design principle
+						   you may be able to apply to your own agents. Look for the outputs your task
+						   already determines, and compute them.</p>
+						<p>Do not generate what you can compute. Let
+						   the model do language and planning, and let code do what the task already
+						   determines.</p>
+						<p>I look forward to your questions.</p>
 					</aside>
 				</section>
 
 				<!-- ============ backup slides for Q&A ============ -->
 
+				<!-- one vertical stack. press down from the Backup divider to step through -->
 				<section>
-					<h2>Backup</h2>
-					<aside class="notes"><p>Reference material for questions.</p></aside>
-				</section>
+					<section>
+						<h2>Backup</h2>
+						<aside class="notes"><p>Reference material for questions. Not presented. The backups form one vertical stack below this slide, so press down to step through them and up to go back.</p></aside>
+					</section>
 
-				<section>
-					<h3>Backup. Relation to the NAECON 2026 Paper</h3>
-					<hr>
-					<ul class="mid">
-						<li>NAECON 2026 presented the 2.5-D method and a compact BWIM evaluation
-							<span class="cite">(Whitten et al., 2026)</span></li>
-						<li>This paper adds
-							<ul class="medium">
-								<li>The general design principle and dominance argument</li>
-								<li>The taxonomy of deterministic operations</li>
-								<li>Edge deployment, latency, and energy evidence</li>
-								<li>IGLU cross-benchmark transfer</li>
-								<li>Five design implications</li>
-							</ul>
-						</li>
-					</ul>
-					<aside class="notes">
-						<p>If asked how this differs from the NAECON paper. NAECON is the method paper.
-						   This one generalizes it into a design principle and adds the edge, transfer,
-						   and design-knowledge contributions.</p>
-					</aside>
-				</section>
+					<section>
+						<h3>Backup. Design-Science Positioning</h3>
+						<table class="medium" style="width:100%">
+							<tr>
+								<td style="width:30%"><b>Contribution</b></td>
+								<td>Improvement <span class="cite">(Gregor &amp; Hevner, 2013)</span></td>
+							</tr>
+							<tr>
+								<td><b>Artifacts</b></td>
+								<td>A design principle and a 2.5-D agent</td>
+							</tr>
+							<tr>
+								<td><b>Constructs</b></td>
+								<td>Free and deterministic dimensions, a taxonomy, an ask-or-act rule</td>
+							</tr>
+							<tr>
+								<td><b>Evaluation</b></td>
+								<td>Artificial, benchmark tasks rather than deployed use <span class="cite">(Venable et al., 2016)</span></td>
+							</tr>
+						</table>
+						<aside class="notes">
+							<p>Design science research produces artifact knowledge such as principles, methods,
+							   and constructs (Hevner et al., 2004).</p>
+							<p>Improvement means a better solution to a known problem. Artificial because the
+							   evaluation uses benchmark tasks, not a deployed system with real users.</p>
+						</aside>
+					</section>
 
-				<section>
-					<h3>Backup. Preliminary Cross-Model Check</h3>
-					<hr>
-					<table class="mid" style="width:100%">
-						<tr><th>Model, untuned pipeline</th><th>Accuracy</th></tr>
-						<tr><td>DeepSeek-V3.2</td><td>95.6 to 96.2%, six runs</td></tr>
-						<tr><td>Llama-4-Maverick</td><td>91.2%, reproducible</td></tr>
-						<tr><td>Kimi-K2.5</td><td>about 84%</td></tr>
-					</table>
-					<p class="medium">Cursory check via Azure AI Foundry. Preliminary, logs in the
-						public repository.</p>
-					<aside class="notes">
-						<p>If asked whether the result is specific to OpenAI models. A cursory check on
-						   the untuned pipeline found these numbers. They are preliminary and I would not
-						   lean on them beyond showing the pipeline runs across model families.</p>
-					</aside>
-				</section>
+					<section>
+						<h3>Backup. Instantiating the Principle</h3>
+						<p class="eq">\[ y^{*}(x, z, G) \;=\; \min\,\{\, y \in \{0,\ldots,4\} \;:\; (x,y,z) \notin \mathrm{dom}(G) \,\} \]</p>
+						<ul class="medium">
+							<li>The LLM emits action type, \((x, z)\), color, and count</li>
+							<li>The executor computes \(y^{*}\) and rejects a full column</li>
+							<li>Grid \(9 \times 5 \times 9\), one clarifying question allowed</li>
+						</ul>
+						<aside class="notes">
+							<p>A block can exist only on the floor or on top of another block, so the height of
+							   a new block is the lowest empty cell in its column. That is the equation.</p>
+						</aside>
+					</section>
 
-				<section>
-					<h3>Backup. Prior Work on Offloading Computation</h3>
-					<hr>
-					<ul class="medium">
-						<li>PAL and Program of Thoughts execute arithmetic in an interpreter
-							<span class="cite">(W. Chen et al., 2023; Gao et al., 2023)</span></li>
-						<li>Faithful CoT pairs an LLM plan with a deterministic solver
-							<span class="cite">(Lyu et al., 2023)</span></li>
-						<li>MRKL routes steps to discrete expert modules
-							<span class="cite">(Karpas et al., 2022)</span></li>
-						<li>LLM-Modulo argues symbolic checks are needed for planning
-							<span class="cite">(Kambhampati et al., 2024)</span></li>
-						<li>Transformer accuracy degrades with compositional depth
-							<span class="cite">(Dziri et al., 2023)</span></li>
-					</ul>
-					<p class="mid takeaway">This paper adds an explicit free and deterministic dimension
-						vocabulary, a taxonomy, and controlled ablation evidence in a constrained
-						construction domain.</p>
-					<aside class="notes">
-						<p>If asked what is new relative to tool use and program-aided reasoning. The
-						   intuition is shared. Our additions are the characterization of when the
-						   executor dominates, the design vocabulary, the taxonomy, and the controlled
-						   evidence.</p>
-					</aside>
+					<section>
+						<h3>Backup. Why the Executor Dominates</h3>
+						<ul class="medium">
+							<li>LLM right with probability \(1-\varepsilon\), \(\varepsilon &gt; 0\)</li>
+							<li>Executor right with probability 1, given correct \(v_{\mathrm{free}}\) and \(f\)</li>
+							<li>All of \(n\) independent values right, \((1-\varepsilon)^n\)</li>
+							<li>Positive correlation raises this, but it stays below 1</li>
+						</ul>
+						<p class="medium takeaway">Assumes \(f\) is correct and that generating
+							\(v_{\mathrm{det}}\) jointly does not improve \(v_{\mathrm{free}}\)</p>
+						<aside class="notes">
+							<p>The output splits as o equals v free and v det, where v det is a computable
+							   function f of task state s and v free. The first assumption is checkable by unit
+							   test. The second is open and listed as a limitation.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. Where It Applies</h3>
+						<table class="medium" style="width:100%">
+							<tr><th>Category</th><th>Examples</th></tr>
+							<tr><td><b>Domain law</b></td><td>Gravity fixes height, terrain fixes altitude</td></tr>
+							<tr><td><b>Procedural knowledge</b></td><td>Null handling by column type, bracket matching</td></tr>
+							<tr><td><b>Workflow state</b></td><td>Fetch before checkout, build before test</td></tr>
+						</table>
+						<p class="medium">Applies when an output dimension is a computable function of task
+							state and the rest of the output</p>
+						<aside class="notes">
+							<p>The taxonomy sorts deterministic operations by the source of the constraint.
+							   Build systems have computed workflow orders as a topological sort since make
+							   (Feldman, 1979), and workflow research catalogs these control-flow patterns
+							   (van der Aalst et al., 2003).</p>
+							<p>Existing neuro-symbolic taxonomies classify how neural and symbolic parts combine
+							   (Kautz, 2022; Sarker et al., 2021; van Harmelen &amp; ten Teije, 2019). Ours
+							   classifies by the source of the constraint. The two are complementary.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. The Agent Pipeline</h3>
+						<div class="flow">
+							<div class="stage det">Parse</div><div class="arrow">&rarr;</div>
+							<div class="stage det">Analyze</div><div class="arrow">&rarr;</div>
+							<div class="stage llm"><b>Plan</b></div><div class="arrow">&rarr;</div>
+							<div class="stage det">Verify</div><div class="arrow">&rarr;</div>
+							<div class="stage det"><b>Execute</b></div><div class="arrow">&rarr;</div>
+							<div class="stage det">Format</div>
+						</div>
+						<ul class="medium">
+							<li>Only Plan, in yellow, calls the LLM</li>
+							<li>Nine worked examples, none with \(y\)</li>
+							<li>15 enrichment rules, a 4-pass verifier</li>
+						</ul>
+						<aside class="notes">
+							<p>The analyzer names rows, stacks, L-shapes, and T-shapes in the start grid. Worked
+							   examples follow Wei et al. (2022). The verifier rewrites known-bad plan patterns
+							   without a second LLM call, like peephole optimization (McKeeman, 1965). The
+							   skip-forward rule steps forward instead of stacking when an extend starts on a
+							   block of the same color.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. When to Ask</h3>
+						<p class="eq">\[ \mathrm{EV}_{\mathrm{guess}}(p) = 20p - 10 \qquad \mathrm{EV}_{\mathrm{ask}} = 5 \qquad p^{*} = \tfrac{3}{4} \]</p>
+						<ul class="medium">
+							<li>Color with a cue in the instruction, about 80%, so infer</li>
+							<li>Color with no cue, ask, color first</li>
+							<li>Count inference about 65%, so ask</li>
+							<li>Assumes the architect answers correctly</li>
+						</ul>
+						<aside class="notes">
+							<p>Acting without asking, with success probability p, is worth 20 p minus 10. Asking
+							   costs five and then earns ten, a net of five. They are equal at three quarters.</p>
+							<p>When the instruction gives a color cue, for example only one color is mentioned,
+							   inference is right about 80 percent of the time, so the agent acts. When a color
+							   has no cue, the agent asks, and color takes priority over count. A missing count
+							   is inferred only about 65 percent of the time, so the agent asks.</p>
+							<p>Only one question is allowed per round. Questions name the color so the
+							   architect, itself an LLM, can find the right stack.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. Evaluation Design</h3>
+						<table class="medium" style="width:100%">
+							<tr><th>DQ</th><th>Condition</th><th class="num">Runs</th></tr>
+							<tr><td>1</td><td>Full system, GPT-4o-mini</td><td class="num">12</td></tr>
+							<tr><td>1</td><td>Ablation, one component out</td><td class="num">7 each</td></tr>
+							<tr><td>2</td><td>GPT-4o, same pipeline</td><td class="num">6</td></tr>
+							<tr><td>2</td><td>GPT-4o, direct 3-D</td><td class="num">8</td></tr>
+							<tr><td>2</td><td>Nemotron-3, Jetson Thor</td><td class="num">6</td></tr>
+							<tr><td>3</td><td>IGLU, 500 tasks, temp 0</td><td class="num">1</td></tr>
+						</table>
+						<aside class="notes">
+							<p>BWIM runs are 160 rounds each, on one frozen commit. Welch t-tests with
+							   Holm-Bonferroni at alpha 0.05. Error attribution covers all 1,920 GPT-4o-mini
+							   rounds.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. Is It Only Height Arithmetic?</h3>
+						<ul class="medium">
+							<li>Reapply the height rule to the 3-D ablation outputs</li>
+							<li>Recovers <b>19.2 pp</b>, to about 85%</li>
+							<li>A <b>9.5 pp</b> residual remains</li>
+						</ul>
+						<p class="medium takeaway">Removing the dimension from the schema appears to carry
+							value of its own</p>
+						<aside class="notes">
+							<p>Post-hoc correction repairs some of the loss, not all. I hedge the residual. The
+							   3-D condition reused examples written for the 2-D format, which may account for
+							   part of it.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. Where the Remaining Errors Come From</h3>
+						<ul class="medium">
+							<li>104 of 1,920 rounds wrong, 5.4%</li>
+							<li><b>57 (54.8%) from the architect</b>, mostly a wrong color in an answer</li>
+							<li>47 builder errors, 25 spatial and 22 color-position</li>
+							<li>Builder-only accuracy <b>97.6%</b></li>
+						</ul>
+						<aside class="notes">
+							<p>Of the 57 architect errors, 55 are a wrong color and 2 a wrong count. The builder
+							   cannot detect these. Raw accuracy understates the builder by 3.0 points.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. Relation to NAECON 2026</h3>
+						<ul class="medium">
+							<li>NAECON 2026 presented the 2.5-D method, the edge runs, and IGLU transfer
+								<span class="cite">(Whitten et al., 2026)</span></li>
+							<li>This paper adds the design principle, the dominance argument, the taxonomy,
+								and design implications</li>
+						</ul>
+						<aside class="notes">
+							<p>NAECON is the method paper, and it already reported the edge and IGLU results.
+							   This paper recasts the work as design science. It adds the principle, the
+							   argument for when code beats the model, the taxonomy, and the design
+							   implications, plus new analyses such as the height reanalysis and the energy
+							   measurements.</p>
+							<p>If asked about overlap, the edge and IGLU results also appear in the NAECON
+							   paper. Here they serve as evidence for the principle.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. Cross-Model Check</h3>
+						<table class="medium" style="width:100%">
+							<tr><th>Model, untuned pipeline</th><th>Accuracy</th></tr>
+							<tr><td>DeepSeek-V3.2</td><td>95.6 to 96.2%</td></tr>
+							<tr><td>Llama-4-Maverick</td><td>91.2%</td></tr>
+							<tr><td>Kimi-K2.5</td><td>about 84%</td></tr>
+						</table>
+						<p class="medium">Preliminary, via Azure AI Foundry</p>
+						<aside class="notes">
+							<p>A cursory check on the untuned pipeline, six runs for DeepSeek and a reproducible
+							   91.2 for Llama. Preliminary, logs in the public repository. It shows the pipeline
+							   runs across model families, nothing more.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. Energy on the Edge</h3>
+						<table class="medium" style="width:100%">
+							<tr><th>Setting</th><th class="num">Board draw</th><th class="num">Latency</th><th class="num">Energy</th></tr>
+							<tr><td>Full reasoning</td><td class="num">71 W</td><td class="num">59.0 s</td><td class="num">4.2 kJ</td></tr>
+							<tr class="hilite"><td>Low effort + cache</td><td class="num">75 W</td><td class="num">19.7 s</td><td class="num">1.5 kJ</td></tr>
+						</table>
+						<p class="medium"><b>2.8&times;</b> less energy per request</p>
+						<p class="medium">Energy = board draw &times; latency, Jetson Thor, tegrastats</p>
+						<aside class="notes">
+							<p>Energy per request fell from about 4.2 to 1.5 kilojoules, at 71 and 75 watts of
+							   board draw. That is about 2.8 times less energy per request.</p>
+							<p>The power draw barely changes, because it is dominated by the memory that holds
+							   the loaded model, about 108 to 119 gigabytes. So the saving comes from shorter
+							   requests, not from a lower draw.</p>
+							<p>The low-effort setting, the longer prompt, and the cache act together here.
+							   Separating them would need a factorial design.</p>
+						</aside>
+					</section>
+
+					<section>
+						<h3>Backup. Prior Work on Offloading</h3>
+						<ul class="medium">
+							<li>PAL and Program of Thoughts run arithmetic in an interpreter</li>
+							<li>Faithful CoT pairs an LLM plan with a solver</li>
+							<li>LLM-Modulo argues for symbolic checks in planning</li>
+						</ul>
+						<p class="medium takeaway">We add the free and deterministic vocabulary, a taxonomy,
+							and controlled ablation evidence</p>
+						<aside class="notes">
+							<p>Sources. W. Chen et al. (2023), Gao et al. (2023), Lyu et al. (2023),
+							   Kambhampati et al. (2024). MRKL also routes steps to discrete modules (Karpas et
+							   al., 2022), and transformer accuracy degrades with compositional depth (Dziri et
+							   al., 2023). The intuition is shared. Our additions are the characterization of
+							   when the executor dominates, the vocabulary, the taxonomy, and the evidence.</p>
+						</aside>
+					</section>
+
+					<!-- references, two hidden slides. remove data-visibility="hidden" to show them -->
+					<section data-visibility="hidden">
+						<h3>References (1 of 2)</h3>
+						<div class="refs" style="column-count:2; column-gap:28px; font-size:16px; margin-top:34px">
+							<p>Bang, Y., et al. (2023). A multitask, multilingual, multimodal evaluation of ChatGPT on reasoning, hallucination, and interactivity. <i>Proceedings of IJCNLP-AACL 2023</i>, 675&ndash;718. https://doi.org/10.18653/v1/2023.ijcnlp-main.45</p>
+							<p>Chen, L., Zaharia, M., &amp; Zou, J. (2023). FrugalGPT: How to use large language models while reducing cost and improving performance. arXiv:2305.05176.</p>
+							<p>Chen, W., Ma, X., Wang, X., &amp; Cohen, W. W. (2023). Program of thoughts prompting: Disentangling computation from reasoning for numerical reasoning tasks. <i>Transactions on Machine Learning Research</i>.</p>
+							<p>Dziri, N., et al. (2023). Faith and fate: Limits of transformers on compositionality. <i>Advances in Neural Information Processing Systems, 36</i>.</p>
+							<p>Feldman, S. I. (1979). Make &mdash; a program for maintaining computer programs. <i>Software: Practice and Experience, 9</i>(4), 255&ndash;265. https://doi.org/10.1002/spe.4380090402</p>
+							<p>Gao, L., et al. (2023). PAL: Program-aided language models. <i>Proceedings of the 40th International Conference on Machine Learning, PMLR 202</i>, 10764&ndash;10799.</p>
+							<p>Gregor, S., &amp; Hevner, A. R. (2013). Positioning and presenting design science research for maximum impact. <i>MIS Quarterly, 37</i>(2), 337&ndash;355. https://doi.org/10.25300/MISQ/2013/37.2.01</p>
+							<p>Hevner, A. R., March, S. T., Park, J., &amp; Ram, S. (2004). Design science in information systems research. <i>MIS Quarterly, 28</i>(1), 75&ndash;105. https://doi.org/10.2307/25148625</p>
+							<p>Kambhampati, S., et al. (2024). Position: LLMs can&rsquo;t plan, but can help planning in LLM-modulo frameworks. <i>Proceedings of the 41st International Conference on Machine Learning, PMLR 235</i>, 22895&ndash;22907.</p>
+							<p>Karpas, E., et al. (2022). MRKL systems: A modular, neuro-symbolic architecture that combines large language models, external knowledge sources and discrete reasoning. arXiv:2205.00445.</p>
+							<p>Kautz, H. A. (2022). The third AI summer: AAAI Robert S. Engelmore memorial lecture. <i>AI Magazine, 43</i>(1), 105&ndash;125. https://doi.org/10.1002/aaai.12036</p>
+							<p>Kiseleva, J., et al. (2022). Interactive grounded language understanding in a collaborative environment: IGLU 2021. <i>Proceedings of the NeurIPS 2021 Competitions and Demonstrations Track, PMLR 176</i>, 146&ndash;161.</p>
+							<p>Lin, Z., Zhou, M., Yang, Y., &amp; Li, L. (2026). How much static structure do code agents need? A study of deterministic anchoring. <i>Proceedings of ISSTA 2026</i>. arXiv:2606.26979.</p>
+						</div>
+						<aside class="notes">
+							<p>Hidden handout slide, not shown in the presentation or the PDF export. To show it, remove data-visibility hidden from the section tag. It lists every work cited in the slides and notes. Entries with more than four authors are shortened to et al.</p>
+						</aside>
+					</section>
+
+					<section data-visibility="hidden">
+						<h3>References (2 of 2)</h3>
+						<div class="refs" style="column-count:2; column-gap:28px; font-size:16px; margin-top:34px">
+							<p>Liu, X., et al. (2026). AgentBeats: Agentifying agent assessment for openness, standardization, and reproducibility. arXiv:2606.13608.</p>
+							<p>Lyu, Q., et al. (2023). Faithful chain-of-thought reasoning. <i>Proceedings of IJCNLP-AACL 2023</i>, 305&ndash;329. https://doi.org/10.18653/v1/2023.ijcnlp-main.20</p>
+							<p>Marr, D. (1982). <i>Vision: A computational investigation into the human representation and processing of visual information</i>. W. H. Freeman.</p>
+							<p>McKeeman, W. M. (1965). Peephole optimization. <i>Communications of the ACM, 8</i>(7), 443&ndash;444. https://doi.org/10.1145/364995.365000</p>
+							<p>Sandoval Higuera, D. S., Romero Mahecha, S. A., Henao Garcia, J. A., &amp; Garcia Sanchez, A. F. (2026). <i>Purple builder agent: BWIM competition agent</i> [Computer software]. https://github.com/hisandan/Purple-Agent-Beats-build-what-i-mean</p>
+							<p>Sarker, M. K., Zhou, L., Eberhart, A., &amp; Hitzler, P. (2021). Neuro-symbolic artificial intelligence: Current trends. <i>AI Communications, 34</i>(3), 197&ndash;209. https://doi.org/10.3233/AIC-210084</p>
+							<p>van der Aalst, W. M. P., ter Hofstede, A. H. M., Kiepuszewski, B., &amp; Barros, A. P. (2003). Workflow patterns. <i>Distributed and Parallel Databases, 14</i>(1), 5&ndash;51. https://doi.org/10.1023/A:1022883727209</p>
+							<p>van Harmelen, F., &amp; ten Teije, A. (2019). A boxology of design patterns for hybrid learning and reasoning systems. <i>Journal of Web Engineering, 18</i>(1&ndash;3), 97&ndash;123. https://doi.org/10.13052/jwe1540-9589.18133</p>
+							<p>Venable, J., Pries-Heje, J., &amp; Baskerville, R. (2016). FEDS: A framework for evaluation in design science research. <i>European Journal of Information Systems, 25</i>(1), 77&ndash;89. https://doi.org/10.1057/ejis.2014.36</p>
+							<p>Wei, J., et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. <i>Advances in Neural Information Processing Systems, 35</i>, 24824&ndash;24837.</p>
+							<p>Whitten, P., Chen, L.-J., &amp; Baddam, S. (2026). 2.5-D decomposition for LLM-based spatial construction. <i>NAECON 2026, IEEE National Aerospace and Electronics Conference</i>, 114&ndash;119. https://doi.org/10.1109/NAECON70028.2026.11674959</p>
+							<p>Yamada, Y., et al. (2024). Evaluating spatial understanding of large language models. <i>Transactions on Machine Learning Research</i>.</p>
+						</div>
+						<aside class="notes">
+							<p>Hidden handout slide, not shown in the presentation or the PDF export. To show it, remove data-visibility hidden from the section tag. It lists every work cited in the slides and notes. Entries with more than four authors are shortened to et al.</p>
+						</aside>
+					</section>
 				</section>
 
 			</div>
@@ -976,7 +842,13 @@
 				// load KaTeX from the vendored copy rather than jsdelivr, so
 				// the deck renders with no network connection
 				katex: { local: 'katex' },
-				slideNumber: true
+				// slide numbers show in the speaker view only, which keeps the
+				// slides clean and still lets the presenter jump during Q&A
+				slideNumber: true,
+				showSlideNumber: 'all',
+				// 16:9, the standard presentation and PowerPoint ratio
+				width: 1280,
+				height: 720
 			});
 		</script>
 
@@ -985,44 +857,43 @@
 			https://stackoverflow.com/questions/34706859/set-header-and-footer-reveal-js-presentation
 		-->
 		<style type="text/css">
-			/* both logo files carry transparent padding, so the negative
-			   margins pull the visible marks back toward the corners */
-			#header-left {
+			/* the HICSS logo is centered at the top of the title slide. The
+			   margins offset the uneven transparent padding in the file.
+			   The Rockwell Automation logo sits at the bottom of the title slide. */
+			#header-center {
 				position: absolute;
 				top: 0.5%;
-				left: 0.5%;
-				margin: -6px 0 0 -20px;
-			}
-			#header-right {
-				position: absolute;
-				top: 0.5%;
-				right: 0.5%;
-				margin: -4px -6px 0 0;
+				left: 50%;
+				transform: translateX(-50%);
+				margin: -6px 0 0 9px;
 			}
 		</style>
 
 		<div id="hidden" style="display:none;">
 			<div id="header">
-				<div id="header-left"><img src="./images/hicss60_logo.png" height="100" alt="HICSS-60"></div>
-				<div id="header-right"><img src="./images/RA_Logo_Bug-LeftText_rgb.svg" height="72" alt="Rockwell Automation"></div>
+				<div id="header-center"><img src="./images/hicss60_logo.png" height="100" alt="HICSS-60"></div>
 			</div>
 		</div>
 
 		<script type="text/javascript">
-			// Copy the header into each .slide-background when printing,
-			// or once into the deck for on-screen viewing.
-			var header = document.getElementById('header').innerHTML;
+						// The logos appear on the title slide only.
+			var header = '<div id="logo-header">' + document.getElementById('header').innerHTML + '</div>';
 			if ( window.location.search.match( /print-pdf/gi ) ) {
 				Reveal.addEventListener( 'ready', function( event ) {
-					document.querySelectorAll('.slide-background').forEach(function (bg) {
-						bg.insertAdjacentHTML('beforeend', header);
-					});
+					var first = document.querySelector('.slide-background');
+					if ( first ) first.insertAdjacentHTML('beforeend', header);
 				});
 			}
 			else {
 				document.querySelector('div.reveal').insertAdjacentHTML('beforeend', header);
+				var showLogos = function () {
+					var i = Reveal.getIndices();
+					document.getElementById('logo-header').style.display =
+						( i.h === 0 && !i.v ) ? '' : 'none';
+				};
+				Reveal.on( 'ready', showLogos );
+				Reveal.on( 'slidechanged', showLogos );
 			}
 		</script>
-
 	</body>
 </html>

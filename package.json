@@ -10,6 +10,8 @@
     "monitor": "pm2 start index.js -i 1 -n monitor_hicss_html -- -i index.html -o reveal.js-master",
     "stopMonitor": "pm2 delete monitor_hicss_html",
     "serve": "python3 -m http.server 8003",
+    "diagrams": "make -C diagrams",
+    "diagrams:clean": "make -C diagrams clean",
     "clean": "rm -rf reveal.js-master"
   },
   "author": "Paul Whitten",
